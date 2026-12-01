@@ -37,7 +37,7 @@ const Home: React.FC = () => {
       title: 'Personal Loan',
       rate: '10.5%',
       tagline: 'Meet your personal financial needs',
-      description: 'Instant personal loans for all your requirements',
+      description: 'Personal loans based on your eligibility',
       href: '/personal-loan',
       icon: Clock,
       color: 'bg-orange-600',
@@ -47,23 +47,23 @@ const Home: React.FC = () => {
   const features = [
     {
       icon: CheckCircle,
-      title: 'Quick Approval',
-      description: 'Get loan approval in as little as 24 hours',
+      title: 'Loan Processing Assistance',
+      description: 'Assistance with efficient loan processing',
     },
     {
       icon: Shield,
       title: 'Secure Process',
-      description: 'Your data is protected with bank-grade security',
+      description: 'Confidential handling of financial documents',
     },
     {
       icon: Calculator,
       title: 'Transparent Rates',
-      description: 'No hidden charges, competitive interest rates',
+      description: 'Guidance on rates and lender charges',
     },
     {
       icon: Users,
       title: 'Expert Support',
-      description: '24/7 customer support from loan experts',
+      description: 'Personalised loan advisory support',
     },
   ];
 
@@ -183,35 +183,53 @@ const Home: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {products.map((product, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 border border-gray-100"
-              >
-                <div className={`${product.color} w-16 h-16 rounded-lg flex items-center justify-center mb-6`}>
-                  <product.icon className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{product.title}</h3>
-                <p className="text-gray-600 mb-4">{product.tagline}</p>
-                <div className="text-3xl font-bold text-blue-600 mb-4">
-                  Starting from {product.rate}*
-                </div>
-                <p className="text-sm text-gray-500 mb-6">{product.description}</p>
-                <Link
-                  to={product.href}
-                  className="inline-flex items-center text-blue-600 hover:text-blue-800 font-semibold"
-                >
-                  Learn More
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+  {products.map((product, index) => (
+    <div
+      key={index}
+      className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 border border-gray-100"
+    >
+      <div className={`${product.color} w-16 h-16 rounded-lg flex items-center justify-center mb-6`}>
+        <product.icon className="h-8 w-8 text-white" />
+      </div>
 
-      {/* Features Section */}
+      <h3 className="text-xl font-bold text-gray-900 mb-2">
+        {product.title}
+      </h3>
+
+      <p className="text-gray-600 mb-4">
+        {product.tagline}
+      </p>
+
+      <div className="text-3xl font-bold text-blue-600 mb-4">
+        Starting from {product.rate}*
+      </div>
+
+      <p className="text-sm text-gray-500 mb-6">
+        {product.description}
+      </p>
+
+      <Link
+        to={product.href}
+        className="inline-flex items-center text-blue-600 hover:text-blue-800 font-semibold"
+      >
+        Explore {product.title}
+        <ArrowRight className="ml-2 h-4 w-4" />
+      </Link>
+    </div>
+  ))}
+</div>
+
+<p className="text-sm text-gray-500 text-center mt-8">
+  *Interest rates are indicative and subject to lender policies,
+  borrower eligibility, credit profile and applicable charges.
+  Loan approval is at the sole discretion of the lender.
+</p>
+
+</div>
+</section>
+
+{/* Features Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -246,17 +264,16 @@ const Home: React.FC = () => {
                 Ready to Get Started?
               </h2>
               <p className="text-xl text-gray-600 mb-8">
-                Fill out the form and our loan experts will get back to you within 24 hours 
-                with a customized loan offer.
+                Share your loan requirements, and we will help you identify suitable financing options based on your financial profile and lender eligibility criteria.
               </p>
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="h-6 w-6 text-green-500" />
-                  <span className="text-gray-700">No processing fees</span>
+                  <span className="text-gray-700">Assistance with fee comparison</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="h-6 w-6 text-green-500" />
-                  <span className="text-gray-700">Quick approval process</span>
+                  <span className="text-gray-700">Simplified application process</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="h-6 w-6 text-green-500" />
