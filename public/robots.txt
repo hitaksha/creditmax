@@ -1,3 +1,4 @@
-Sitemap: https://www.creditmax.in/sitemap.xml
 User-agent: *
 Allow: /
+
+Sitemap: https://creditmax.in/sitemap.xml
