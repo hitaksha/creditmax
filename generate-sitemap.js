@@ -1,17 +1,21 @@
 const { SitemapStream, streamToPromise } = require('sitemap');
 const { createWriteStream } = require('fs');
 
-const sitemap = new SitemapStream({ hostname: 'https://www.creditmax.in' });
+const sitemap = new SitemapStream({
+  hostname: 'https://creditmax.in'
+});
 
 const pages = [
-  '/', 
-  '/business-loan', 
-  '/mortgage-loan', 
-  '/home-loan', 
-  '/personal-loan', 
-  '/emi-calculator', 
-  '/contact', 
-  '/unsecured-business-loan-mumbai'
+  '/',
+  '/business-loan',
+  '/mortgage-loan',
+  '/home-loan',
+  '/personal-loan',
+  '/emi-calculator',
+  '/debt-payoff',
+  '/blog',
+  '/contact',
+  '/partner-program'
 ];
 
 pages.forEach(url => sitemap.write({ url }));
