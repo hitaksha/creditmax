@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, Calculator, Users, Clock, Shield, TrendingUp } from 'lucide-react';
@@ -68,64 +69,107 @@ const Home: React.FC = () => {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Your Financial
-                <span className="text-blue-300"> Dreams</span>
-                <br />
-                Start Here
-              </h1>
-              <p className="text-xl mb-8 text-blue-100">
-                Get the best loan deals with competitive rates and instant approvals. 
-                Your trusted partner in financial growth.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  to="/contact"
-                  className="bg-white text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center"
-                >
-                  Apply Now
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-                <Link
-                  to="/emi-calculator"
-                  className="border border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors flex items-center justify-center"
-                >
-                  Calculate EMI
-                  <Calculator className="ml-2 h-5 w-5" />
-                </Link>
+  <Helmet>
+    <title>
+      CreditMax | Business & Mortgage Loan Consultant in Mumbai
+    </title>
+    <meta
+      name="description"
+      content="CreditMax helps SMEs, business owners and individuals in Mumbai find unsecured business loans, loans against property, home loans and personal loans through banks and NBFCs."
+    />
+    <link rel="canonical" href="https://creditmax.in/" />
+    <meta property="og:url" content="https://creditmax.in/" />
+    <meta
+      property="og:title"
+      content="CreditMax | Loan Consultant in Mumbai"
+    />
+  </Helmet>
+
+  {/* Hero Section */}
+  <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            Business & Mortgage
+            <span className="text-blue-300"> Loan Consultants</span>
+            <br />
+            in Mumbai
+          </h1>
+
+          <p className="text-xl mb-8 text-blue-100">
+            Helping SMEs, business owners and individuals find suitable
+            business loans, loans against property, home loans and
+            personal loans through banks and NBFCs in India.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              to="/contact"
+              className="bg-white text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center"
+            >
+              Discuss Your Loan Requirement
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+
+            <Link
+              to="/emi-calculator"
+              className="border border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors flex items-center justify-center"
+            >
+              Calculate EMI
+              <Calculator className="ml-2 h-5 w-5" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <h3 className="text-2xl font-bold mb-4">
+              Why CreditMax?
+            </h3>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-300">
+                  10+ Years
+                </div>
+                <div className="text-sm">
+                  Industry Experience
+                </div>
               </div>
-            </div>
-            <div className="relative">
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-                <h3 className="text-2xl font-bold mb-4">Quick Stats</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-300">10,000+</div>
-                    <div className="text-sm">Happy Customers</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-300">₹500Cr+</div>
-                    <div className="text-sm">Loans Disbursed</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-300">24 Hours</div>
-                    <div className="text-sm">Quick Approval</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-300">99%</div>
-                    <div className="text-sm">Success Rate</div>
-                  </div>
+
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-300">
+                  50+
+                </div>
+                <div className="text-sm">
+                  Banks & NBFC Network
+                </div>
+              </div>
+
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-300">
+                  End-to-End
+                </div>
+                <div className="text-sm">
+                  Loan Assistance
+                </div>
+              </div>
+
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-300">
+                  Multiple
+                </div>
+                <div className="text-sm">
+                  Lender Options
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
+  </section>
 
       {/* Products Section */}
       <section className="py-20 bg-gray-50">
