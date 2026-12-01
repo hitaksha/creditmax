@@ -90,7 +90,7 @@ const Home: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
             Business & Mortgage
             <span className="text-blue-300"> Loan Consultants</span>
             <br />
