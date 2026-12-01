@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { TrendingUp, CheckCircle, Clock, Shield, ArrowRight } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import EMICalculator from '../components/EMICalculator';
@@ -13,35 +14,35 @@ const BusinessLoan: React.FC = () => {
     },
     {
       icon: Clock,
-      title: 'Quick Disbursement',
-      description: 'Get funds within 24-48 hours of approval',
+      title: 'Loan Processing Assistance',
+      description: 'We coordinate documentation and lender follow-ups through disbursement',
     },
     {
       icon: Shield,
       title: 'No Collateral Required',
-      description: 'Unsecured business loans with minimal documentation',
+      description: 'Explore unsecured funding without pledging property, subject to lender requirements',
     },
     {
       icon: CheckCircle,
       title: 'Flexible Terms',
-      description: 'Choose repayment tenure from 1 to 5 years',
+      description: 'Compare repayment periods based on lender policy and business cash flow',
     },
   ];
 
   const eligibility = [
-    'Business should be operational for at least 2 years',
-    'Annual turnover of minimum ₹20 lakhs',
-    'Good credit score (650+)',
+    'Established businesses, typically operating for at least 2 years',
+    'Annual turnover and profitability assessed according to lender policy',
+    'Satisfactory promoter and business credit history',
     'Valid business registration documents',
-    'Bank statements for the last 12 months',
+    'Stable banking transactions and sufficient repayment capacity',
   ];
 
   const documents = [
     'Business registration certificate',
-    'PAN card of business and proprietor',
-    'ITR for last 2 years',
+    'PAN and KYC of the business and relevant promoters or directors',
+    'Income tax returns, typically for the last 2–3 years',
     'Bank statements for last 12 months',
-    'GST registration certificate',
+    'GST registration and returns, where applicable',
     'Financial statements (P&L, Balance Sheet)',
   ];
 
@@ -51,9 +52,11 @@ const BusinessLoan: React.FC = () => {
         <title>Unsecured Business Loan in Mumbai | CreditMax</title>
         <meta
           name="description"
-          content="Apply for unsecured business loans in Mumbai with CreditMax. Quick approval, no collateral, and expert support 	  for SMEs across India."
+          content="Explore collateral-free business loans in Mumbai with CreditMax. Compare lender options, eligibility, documentation and repayment terms for established SMEs."
         />
-	<link rel="canonical" href="https://www.creditmax.in/unsecured-business-loan-mumbai" />
+        <link rel="canonical" href="https://creditmax.in/business-loan" />
+        <meta property="og:url" content="https://creditmax.in/business-loan" />
+        <meta property="og:title" content="Unsecured Business Loan in Mumbai | CreditMax" />
       </Helmet>
 
       {/* Hero Section */}
@@ -65,8 +68,7 @@ const BusinessLoan: React.FC = () => {
                 Unsecured Business Loan in Mumbai for SMEs
               </h1>
               <p className="text-xl mb-8 text-blue-100">
-                Looking for a fast and collateral-free unsecured business loan in Mumbai? 
-                CreditMax helps SMEs grow with flexible funding starting from 15% interest.
+                CreditMax helps established SMEs in Mumbai compare unsecured business loan options from banks and NBFCs for working capital, inventory, expansion and other eligible business needs.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
@@ -74,14 +76,23 @@ const BusinessLoan: React.FC = () => {
                   <div className="text-sm">Starting Rate</div>
                 </div>
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">₹50L</div>
-                  <div className="text-sm">Max Amount</div>
+                  <div className="text-2xl font-bold">Need-based</div>
+                  <div className="text-sm">Loan Amount</div>
                 </div>
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">5 Years</div>
-                  <div className="text-sm">Max Tenure</div>
+                  <div className="text-2xl font-bold">Flexible</div>
+                  <div className="text-sm">Repayment Tenure</div>
                 </div>
               </div>
+              <p className="text-sm text-blue-100 mb-6">
+                *Indicative annual interest rate, subject to lender policy, borrower
+                eligibility and applicable charges. Approval is at the lender's discretion.
+              </p>
+              <a href="#business-loan-enquiry"
+                className="inline-flex items-center justify-center bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50">
+                Discuss Your Business Loan
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </a>
             </div>
             <div className="relative">
               <div className="bg-white rounded-xl shadow-2xl p-8">
@@ -109,10 +120,10 @@ const BusinessLoan: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Choose Our Unsecured Business Loan in Mumbai?
+              Why Choose CreditMax for Business Loan Assistance?
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Designed specifically for businesses looking to grow and expand their operations
+              Compare suitable financing options based on your business profile and funding requirements.
             </p>
           </div>
 
@@ -135,7 +146,7 @@ const BusinessLoan: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Eligibility Criteria</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-8">Typical Business Loan Eligibility</h2>
               <div className="space-y-4">
                 {eligibility.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -147,7 +158,7 @@ const BusinessLoan: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Required Documents</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-8">Common Documents Required</h2>
               <div className="space-y-4">
                 {documents.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -158,6 +169,9 @@ const BusinessLoan: React.FC = () => {
               </div>
             </div>
           </div>
+          <p className="mt-8 text-sm text-gray-600">
+            Eligibility and documentation requirements vary by lender, entity type and loan amount.
+          </p>
         </div>
       </section>
 
@@ -169,16 +183,16 @@ const BusinessLoan: React.FC = () => {
               Simple Application Process
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Get your business loan in just 4 easy steps
+              Our team helps coordinate your application from initial assessment to lender disbursement.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
-              { step: '01', title: 'Apply Online', description: 'Fill out our simple application form' },
-              { step: '02', title: 'Document Verification', description: 'Submit required documents online' },
-              { step: '03', title: 'Approval', description: 'Get approval within 24-48 hours' },
-              { step: '04', title: 'Disbursement', description: 'Receive funds in your account' },
+              { step: '01', title: 'Discuss Your Requirement', description: 'Share your funding needs, business vintage and turnover' },
+              { step: '02', title: 'Profile Assessment', description: 'Review financials, banking and credit history to shortlist suitable lenders' },
+              { step: '03', title: 'Lender Evaluation', description: 'Coordinate documentation, lender queries and sanction terms' },
+              { step: '04', title: 'Disbursement', description: 'Complete lender formalities after approval and acceptance of terms' },
             ].map((item, index) => (
               <div key={index} className="text-center">
                 <div className="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-xl font-bold">
@@ -192,8 +206,59 @@ const BusinessLoan: React.FC = () => {
         </div>
       </section>
 
+      {/* Business funding guidance */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Business Funding for SMEs in Mumbai</h2>
+          <p className="text-gray-700 leading-relaxed mb-6">
+            An unsecured business loan can help an established enterprise finance
+            business expenses without mortgaging property. Lenders generally assess
+            turnover, profitability, banking conduct, existing debt and credit history.
+            Personal guarantees or other contractual conditions may still apply.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { title: 'Manufacturers', text: 'Funding for raw materials, machinery and production expenses.' },
+              { title: 'Traders and Distributors', text: 'Funding for inventory, supplier payments and seasonal demand.' },
+              { title: 'Service Businesses', text: 'Funding for operating expenses, equipment and expansion.' },
+            ].map(item => (
+              <div key={item.title} className="bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <h3 className="font-semibold text-xl text-gray-900 mb-3">{item.title}</h3>
+                <p className="text-gray-700">{item.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-gray-700">
+            Explore our <Link to="/blog/business-loan-documentation-checklist" className="text-blue-700 underline">business loan documentation checklist</Link>,
+            or compare a <Link to="/mortgage-loan" className="text-blue-700 underline">loan against property</Link> if you have suitable collateral.
+          </p>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">Business Loan FAQs</h2>
+          <div className="space-y-4">
+            {[
+              { question: 'Can I get a business loan without property collateral?', answer: 'Yes, eligible businesses may qualify for unsecured loans. Lenders may still require personal guarantees and assess repayment capacity.' },
+              { question: 'Can I apply for a business loan above ₹50 lakh?', answer: 'You can discuss larger funding requirements with CreditMax. Availability depends on the business profile, lender limits and existing obligations.' },
+              { question: 'How much turnover is required?', answer: 'Minimum turnover varies by lender and product. Financial statements, GST returns, banking activity and profitability may also be assessed.' },
+              { question: 'Can I apply if my business already has loans?', answer: 'Existing borrowing does not automatically disqualify you. Lenders evaluate outstanding debt, repayment history, cash flow and additional repayment capacity.' },
+              { question: 'How long does approval take?', answer: 'Timelines depend on document completeness, lender assessment and verification. CreditMax coordinates the process but cannot guarantee approval or disbursement dates.' },
+              { question: 'Does CreditMax directly lend money?', answer: 'CreditMax provides loan consultancy and application assistance. Loan sanction, pricing and disbursement are determined by the respective bank or NBFC.' },
+            ].map(item => (
+              <details key={item.question} className="bg-white border border-gray-200 rounded-lg p-5">
+                <summary className="font-semibold text-gray-900 cursor-pointer">{item.question}</summary>
+                <p className="mt-3 text-gray-700 leading-relaxed">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Form Section */}
-      <section className="py-20 bg-white">
+      <section id="business-loan-enquiry" className="py-20 bg-white scroll-mt-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -201,8 +266,7 @@ const BusinessLoan: React.FC = () => {
                 Ready to Grow Your Business?
               </h2>
               <p className="text-xl text-gray-600 mb-8">
-                Based in Mumbai? Apply for an unsecured business loan today and take your business to the next level. 
-                Our experts will help you choose the best loan option for your needs.
+                Share your business loan requirement with CreditMax. We will help assess your profile and identify suitable lender options.
               </p>
               <div className="space-y-6">
                 <div className="flex items-center space-x-4">
@@ -211,7 +275,7 @@ const BusinessLoan: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Quick Processing</h4>
-                    <p className="text-gray-600">Get approval in 24-48 hours</p>
+                    <p className="text-gray-600">Application coordination and lender follow-ups</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -229,7 +293,7 @@ const BusinessLoan: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Competitive Rates</h4>
-                    <p className="text-gray-600">Starting from 15% annual interest</p>
+                    <p className="text-gray-600">Compare indicative rates and applicable lender charges</p>
                   </div>
                 </div>
               </div>
@@ -241,10 +305,7 @@ const BusinessLoan: React.FC = () => {
         </div>
       </section>
 
-      {/* Hidden SEO Keywords */}
-      <div className="hidden">
-        unsecured business loan in Mumbai, SME funding Mumbai, collateral-free business loan, business finance Mumbai
-      </div>
+
     </div>
   );
 };
