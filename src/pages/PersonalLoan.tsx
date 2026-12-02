@@ -1,4 +1,6 @@
 import React from 'react';
+import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
 import { Clock, CheckCircle, Shield, Users, ArrowRight } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import EMICalculator from '../components/EMICalculator';
@@ -7,40 +9,40 @@ const PersonalLoan: React.FC = () => {
   const features = [
     {
       icon: Clock,
-      title: 'Instant Approval',
-      description: 'Get instant approval and funds within 24 hours',
+      title: 'Application Assistance',
+      description: 'Guidance on lender selection, documentation and application processing',
     },
     {
       icon: Shield,
       title: 'No Collateral',
-      description: 'Unsecured personal loans with minimal documentation',
+      description: 'Unsecured borrowing without pledging property, subject to eligibility',
     },
     {
       icon: Users,
       title: 'Flexible Use',
-      description: 'Use the loan for any personal financial need',
+      description: 'Funding for eligible personal expenses, subject to lender policy',
     },
     {
       icon: CheckCircle,
       title: 'Easy Repayment',
-      description: 'Flexible repayment options up to 5 years',
+      description: 'Compare repayment periods and monthly EMIs offered by lenders',
     },
   ];
 
   const eligibility = [
-    'Age between 21-60 years',
-    'Minimum income of ₹20,000 per month',
-    'Good credit score (650+)',
-    'Stable employment for at least 6 months',
+    'Age within the selected lender’s eligibility limits',
+    'Regular, verifiable income meeting lender requirements',
+    'Credit history and repayment record acceptable to the lender',
+    'Stable employment or eligible self-employed income',
     'Valid bank account and KYC documents',
   ];
 
   const documents = [
     'Identity proof (Aadhaar, PAN, Passport)',
     'Address proof (Utility bills, Rent agreement)',
-    'Income proof (Salary slips, Bank statements)',
-    'Employment proof (Offer letter, ID card)',
-    'Bank statements for last 3 months',
+    'Recent salary slips or ITR and financial statements, as applicable',
+    'Employment or business proof, as applicable',
+    'Recent bank statements for the period required by the lender',
     'Passport size photographs',
   ];
 
@@ -51,23 +53,31 @@ const PersonalLoan: React.FC = () => {
     'Education expenses',
     'Debt consolidation',
     'Travel and vacation',
-    'Business expenses',
     'Vehicle purchase',
   ];
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>Personal Loan in Mumbai | Loan Consultant | CreditMax</title>
+        <meta name="description" content="Compare personal loan options from banks and NBFCs in Mumbai. CreditMax assists with eligibility, documentation, balance transfers and loan applications." />
+        <link rel="canonical" href="https://creditmax.in/personal-loan" />
+        <meta property="og:title" content="Personal Loan in Mumbai | CreditMax" />
+        <meta property="og:description" content="Personal loan assistance for eligible borrowers in Mumbai, Thane and Navi Mumbai." />
+        <meta property="og:url" content="https://creditmax.in/personal-loan" />
+        <meta name="twitter:title" content="Personal Loan in Mumbai | CreditMax" />
+        <meta name="twitter:description" content="Compare personal loan options with CreditMax." />
+      </Helmet>
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-orange-900 to-orange-700 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Personal Loan
+                Personal Loan in Mumbai
               </h1>
               <p className="text-xl mb-8 text-orange-100">
-                Meet your personal financial needs with our instant personal loans 
-                starting from 10.5% annual interest rate.
+                CreditMax helps salaried and eligible self-employed borrowers in Mumbai, Thane and Navi Mumbai compare unsecured personal loan options from banks and NBFCs. Get assistance with eligibility, documentation and lender selection.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
@@ -75,14 +85,18 @@ const PersonalLoan: React.FC = () => {
                   <div className="text-sm">Starting Rate</div>
                 </div>
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">₹25L</div>
-                  <div className="text-sm">Max Amount</div>
+                  <div className="text-2xl font-bold">Need-based</div>
+                  <div className="text-sm">Loan Amount</div>
                 </div>
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">24 Hours</div>
-                  <div className="text-sm">Quick Disbursal</div>
+                  <div className="text-2xl font-bold">Flexible</div>
+                  <div className="text-sm">Repayment Tenure</div>
                 </div>
               </div>
+              <p className="text-sm text-orange-100 mb-6">*10.5% p.a. is indicative and subject to lender policy, credit profile and applicable charges. Approval and disbursement are at the lender’s discretion.</p>
+              <a href="#personal-loan-enquiry" className="inline-flex items-center bg-white text-orange-900 px-6 py-3 rounded-lg font-semibold hover:bg-orange-50">
+                Discuss Your Personal Loan <ArrowRight className="ml-2 h-5 w-5" />
+              </a>
             </div>
             <div className="relative">
               <div className="bg-white rounded-xl shadow-2xl p-8">
@@ -110,10 +124,10 @@ const PersonalLoan: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Choose Our Personal Loan?
+              Why Choose CreditMax for Personal Loan Assistance?
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Get instant funds for all your personal needs with our flexible personal loan options
+              Compare suitable financing options based on your income, credit profile and repayment capacity.
             </p>
           </div>
 
@@ -139,7 +153,7 @@ const PersonalLoan: React.FC = () => {
               Use Your Personal Loan For
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Our personal loans can be used for any legitimate personal financial need
+              Personal loans may be used for eligible expenses, subject to lender end-use restrictions.
             </p>
           </div>
 
@@ -159,7 +173,7 @@ const PersonalLoan: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Eligibility Criteria</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-8">Personal Loan Eligibility</h2>
               <div className="space-y-4">
                 {eligibility.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -171,7 +185,7 @@ const PersonalLoan: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Required Documents</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-8">Commonly Required Documents</h2>
               <div className="space-y-4">
                 {documents.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -193,25 +207,25 @@ const PersonalLoan: React.FC = () => {
               Personal Loan Benefits
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Discover why our personal loan is the perfect solution for your financial needs
+              Understand the costs and repayment options before applying.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-gray-50 rounded-xl shadow-lg p-8 text-center">
               <div className="text-4xl font-bold text-orange-600 mb-4">10.5%*</div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Low Interest Rate</h3>
-              <p className="text-gray-600">Starting from 10.5% annual interest rate</p>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Compare Interest Rates</h3>
+              <p className="text-gray-600">Indicative annual rate, subject to lender assessment</p>
             </div>
             <div className="bg-gray-50 rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-orange-600 mb-4">₹25L</div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">High Loan Amount</h3>
-              <p className="text-gray-600">Get up to ₹25 lakhs for your needs</p>
+              <div className="text-4xl font-bold text-orange-600 mb-4">Need-based</div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Loan Amount Assessment</h3>
+              <p className="text-gray-600">Based on income, existing EMIs, credit profile and lender limits</p>
             </div>
             <div className="bg-gray-50 rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-orange-600 mb-4">24 Hours</div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Quick Disbursal</h3>
-              <p className="text-gray-600">Get funds in your account within 24 hours</p>
+              <div className="text-4xl font-bold text-orange-600 mb-4">Flexible</div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Repayment Tenure</h3>
+              <p className="text-gray-600">Compare available tenures and total repayment costs</p>
             </div>
           </div>
         </div>
@@ -225,15 +239,15 @@ const PersonalLoan: React.FC = () => {
               Simple Application Process
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Get your personal loan in just 3 easy steps
+              Our team assists you from initial enquiry through the lender’s decision.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { step: '01', title: 'Apply Online', description: 'Fill out our simple 2-minute application form' },
-              { step: '02', title: 'Upload Documents', description: 'Submit required documents digitally' },
-              { step: '03', title: 'Get Funds', description: 'Receive funds in your account within 24 hours' },
+              { step: '01', title: 'Apply Online', description: 'Share your loan requirement through our enquiry form' },
+              { step: '02', title: 'Document Review', description: 'We guide you on the documents required by suitable lenders' },
+              { step: '03', title: 'Lender Assessment', description: 'The lender assesses eligibility and decides on sanction and disbursement' },
             ].map((item, index) => (
               <div key={index} className="text-center">
                 <div className="bg-orange-600 text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-xl font-bold">
@@ -247,8 +261,54 @@ const PersonalLoan: React.FC = () => {
         </div>
       </section>
 
+      {/* Borrower guidance */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Personal Loan Options in Mumbai</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              ['Salaried employees', 'Lenders generally consider net monthly salary, employer profile, existing EMIs and repayment history.'],
+              ['Self-employed borrowers', 'Some lenders consider self-employed applicants based on ITR, bank statements and income stability. Product availability varies.'],
+              ['Personal loan balance transfer', 'An existing personal loan may be transferred to another lender. Compare remaining interest, processing fees and foreclosure charges before switching.'],
+              ['Debt consolidation', 'Combining eligible debts into one loan may simplify repayments, but a longer tenure can increase total interest. Compare total costs, not just EMI.'],
+            ].map(([title, description]) => (
+              <div key={title} className="bg-orange-50 rounded-xl p-6">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">{title}</h3>
+                <p className="text-gray-700">{description}</p>
+              </div>
+            ))}
+          </div>
+          <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">How is personal loan eligibility calculated?</h2>
+          <p className="text-gray-700 mb-4">Lenders assess your income, existing monthly obligations, credit history, age and proposed tenure. For example, if a lender allows total monthly debt payments of ₹40,000 and your existing EMIs are ₹25,000, the illustrative remaining EMI capacity is ₹15,000. Actual limits and eligible loan amounts vary by lender.</p>
+          <p className="text-gray-700">Use our <Link to="/emi-calculator" className="text-orange-700 underline">loan EMI calculator</Link> to estimate repayments, or explore <Link to="/debt-payoff" className="text-orange-700 underline">loan prepayment calculations</Link>. For business funding, see our <Link to="/business-loan" className="text-orange-700 underline">business loan options</Link>.</p>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">Personal Loan FAQs</h2>
+          <div className="space-y-4">
+            {[
+              ['Can I get a personal loan without collateral?', 'Yes, unsecured personal loans generally do not require property collateral. Approval depends on the lender’s credit and income assessment.'],
+              ['Can I get a personal loan of ₹10 lakh or more?', 'It may be possible depending on your income, repayment capacity, existing loans, credit history and the lender’s product limits.'],
+              ['Can self-employed individuals apply?', 'Some lenders offer suitable products for self-employed borrowers. Income proof, business history and lender policy determine eligibility.'],
+              ['Can I apply if I already have a personal loan?', 'Yes, an existing loan does not automatically prevent another application. Lenders assess your total obligations and repayment record.'],
+              ['Can I transfer my personal loan to another bank?', 'A balance transfer may be available subject to approval. Compare the total remaining cost including any applicable charges.'],
+              ['How long does approval take?', 'Processing times vary by lender, documentation and credit assessment. CreditMax does not guarantee approval or disbursement timelines.'],
+              ['Does CreditMax directly lend money?', 'No. CreditMax is a loan consultancy that assists borrowers with lender selection and applications. Banks and NBFCs make the lending decision.'],
+            ].map(([question, answer]) => (
+              <details key={question} className="bg-white border border-gray-200 rounded-lg p-5">
+                <summary className="cursor-pointer font-semibold text-gray-900">{question}</summary>
+                <p className="mt-3 text-gray-700 leading-relaxed">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Form Section */}
-      <section className="py-20 bg-white">
+      <section id="personal-loan-enquiry" className="py-20 bg-white scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -256,8 +316,7 @@ const PersonalLoan: React.FC = () => {
                 Ready to Get Your Personal Loan?
               </h2>
               <p className="text-xl text-gray-600 mb-8">
-                Apply for a personal loan today and get instant funds for all your needs. 
-                Our simple process ensures you get the money you need, when you need it.
+                Share your loan requirement with CreditMax. We can help you compare suitable personal loan options and understand the application process.
               </p>
               <div className="space-y-6">
                 <div className="flex items-center space-x-4">
@@ -265,8 +324,8 @@ const PersonalLoan: React.FC = () => {
                     <Clock className="h-6 w-6 text-orange-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Instant Approval</h4>
-                    <p className="text-gray-600">Get approval in minutes, not days</p>
+                    <h4 className="font-semibold text-gray-900">Application Assistance</h4>
+                    <p className="text-gray-600">Support with application preparation and lender coordination</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -275,7 +334,7 @@ const PersonalLoan: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">No Collateral</h4>
-                    <p className="text-gray-600">Unsecured loans with minimal documentation</p>
+                    <p className="text-gray-600">No property collateral required for unsecured personal loans</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -284,7 +343,7 @@ const PersonalLoan: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Flexible Use</h4>
-                    <p className="text-gray-600">Use the loan for any personal need</p>
+                    <p className="text-gray-600">Use funds for purposes permitted by the lender</p>
                   </div>
                 </div>
               </div>
