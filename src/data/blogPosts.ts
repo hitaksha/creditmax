@@ -13,6 +13,170 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 7,
+    title: 'How to Get a ₹1 Crore Business Loan Without Collateral',
+    excerpt: 'Learn how established SMEs can assess ₹1 crore unsecured business loan eligibility, turnover, profit, EMI, fees and funding options in Mumbai.',
+    content: `
+Are you planning to expand your business, purchase machinery, increase inventory or execute a large project without mortgaging your property? A ₹1 crore unsecured business term loan may be possible for eligible established businesses in India. Turnover alone does not guarantee approval.
+
+## ₹1 crore unsecured business loan eligibility at a glance
+
+| Particulars | Indicative criteria |
+|---|---|
+| Loan amount sought | ₹1 crore |
+| Annual turnover | ₹2–5 crore |
+| Net profit or cash profit | ₹15 lakh onwards |
+| Business vintage | 3 years or more |
+| Preferred CIBIL score | Above 750 |
+| Interest rate | Starting from 12.5% p.a. for strong profiles |
+| Processing fee | Indicatively 1.5% |
+| Repayment tenure | 3–5 years |
+| Property collateral | Not required for unsecured funding |
+
+These are preliminary screening benchmarks based on CreditMax's practical loan advisory experience, not guaranteed sanction criteria or universal lender requirements. Larger businesses may also qualify. Personal guarantees may be required. Rates and charges are subject to prevailing lender offers.
+
+## How do banks calculate eligibility for a ₹1 crore business loan?
+
+### Annual business turnover
+Businesses with annual turnover of ₹2–5 crore may be considered for an initial assessment. Lenders may compare GST records, financial statements and banking credits. A business with ₹5 crore turnover and substantial existing debt may qualify for less than a business with ₹3 crore turnover and stronger cash generation.
+
+### Net profit and cash profit
+In our experience, ₹15 lakh or more in annual net profit or cash profit can be a starting point for reviewing a proposal. These are different measures, and lenders may assess reported net profit, depreciation, existing interest expenses, cash flow and existing loan repayments using their own methods.
+
+At 12.5% over five years, the proposed ₹1 crore loan alone requires around ₹27 lakh in annual EMI payments. A ₹15 lakh profit figure therefore does not establish sufficient repayment capacity. Actual cash available for debt service, after business expenses and other obligations, must support the proposed borrowing.
+
+### Business vintage
+A business operating for at least three years generally offers a longer financial track record for assessment. Lenders may examine earlier financial statements, income tax returns and GST records.
+
+### CIBIL score and repayment history
+A CIBIL score above 750 is preferable based on our experience. Lenders may review the credit history of the business and its promoters, partners or directors. Defaults, overdue payments, settlements and frequent credit enquiries can affect eligibility.
+
+### Banking transactions and existing obligations
+Lenders may examine average bank balances, regular business credits, cheque and EMI returns, repayment records and existing credit facility utilisation. Existing loans do not automatically disqualify an applicant, but their repayments reduce the cash available to service new debt.
+
+## How much business loan can you get based on turnover?
+
+Consider two hypothetical businesses with identical annual turnover:
+
+| Particulars | Company A | Company B |
+|---|---|---|
+| Annual turnover | ₹4 crore | ₹4 crore |
+| Annual net profit | ₹40 lakh | ₹15 lakh |
+| Existing monthly EMI | ₹50,000 | ₹1,20,000 |
+| Business vintage | 5 years | 5 years |
+| CIBIL score | 780 | 780 |
+| Relative repayment position | Stronger | Weaker |
+
+Company A may have a stronger loan application because of higher profitability and lower existing EMI obligations. Neither example establishes a sanction amount; a detailed cash flow and lender assessment is still required.
+
+## EMI for a ₹1 crore business loan
+
+The following examples assume a constant annual interest rate of 12.5% on a reducing balance basis and monthly instalments.
+
+| Tenure | Approximate monthly EMI | Total interest |
+|---|---|---|
+| 3 years | ₹3,34,536 | ₹20.43 lakh |
+| 4 years | ₹2,65,800 | ₹27.58 lakh |
+| 5 years | ₹2,24,979 | ₹34.99 lakh |
+
+A longer tenure reduces monthly repayment but increases total interest. These calculations exclude fees, taxes and other charges. Consider seasonal sales and delayed customer payments when assessing affordability. Use the [CreditMax EMI Calculator](/emi-calculator) to compare loan amounts, rates and tenures.
+
+## Processing fee and net disbursement
+
+Assuming a 1.5% processing fee and 18% GST on that fee:
+
+| Particulars | Amount |
+|---|---|
+| Sanctioned amount | ₹1,00,00,000 |
+| Processing fee | ₹1,50,000 |
+| GST on processing fee | ₹27,000 |
+| Total fee including GST | ₹1,77,000 |
+| Net disbursement if deducted upfront | ₹98,23,000 |
+
+Other charges may reduce the net disbursement further. Compare the annual percentage rate, applicable charges and prepayment conditions in the lender's offer and Key Facts Statement, where applicable.
+
+## Can you arrange ₹1 crore from one bank or multiple lenders?
+
+Depending on eligibility, the full amount may be available from a single lender. Different lenders use different assessment methods and exposure limits. In some cases, eligible businesses may receive smaller sanctions from more than one lender.
+
+| Illustrative lender | Amount |
+|---|---|
+| Bank A | ₹50 lakh |
+| Bank B | ₹30 lakh |
+| NBFC C | ₹20 lakh |
+| Total | ₹1 crore |
+
+This is a hypothetical funding structure, not a lender offer. The business must be able to service the combined EMIs. Disclose all existing loans, pending applications and new borrowing commitments to every lender. Multiple lenders cannot solve insufficient overall repayment capacity.
+
+## Documents required for a ₹1 crore business loan
+
+- Business registration and constitution documents
+- PAN and applicable KYC documents
+- Income tax returns and financial statements for the last two to three years
+- GST returns, where applicable
+- Recent business bank statements
+- Existing loan sanction letters and repayment schedules
+- Details of the proposed funding requirement
+- Confirmed work orders or purchase orders, where relevant
+
+Exact requirements vary by lender and business constitution. See our [business loan documentation checklist](/blog/business-loan-documentation-checklist) for more guidance.
+
+## What can an unsecured business term loan be used for?
+
+Subject to lender-approved end use, eligible businesses may use funds for business expansion, machinery, inventory, project execution, working capital requirements, new branches, infrastructure or eligible business debt refinancing.
+
+## Received a large project but don't have funds to execute it?
+
+A confirmed work order can explain why a business requires additional funding. However, a work order worth ₹2 crore or ₹5 crore does not automatically make the business eligible for a ₹1 crore loan. Lenders may assess the existing financial performance, previous project execution experience, customer payment terms and ability to repay. CreditMax assists with business term loans rather than dedicated purchase order financing.
+
+## Why do banks reject high-value business loan applications?
+
+- Low profitability despite high turnover
+- High existing EMI obligations
+- Insufficient business vintage
+- Poor credit history or frequent repayment returns
+- Inconsistent GST and financial records
+- Excessive borrowing or insufficient repayment capacity
+
+Identify the underlying rejection reason before submitting further applications.
+
+## What if your business does not qualify for ₹1 crore unsecured funding?
+
+Eligible property owners may explore a [loan against property in Mumbai](/mortgage-loan). Residential, commercial or industrial property may be considered, depending on lender policy. Secured borrowing may offer different loan amounts, rates and tenures, but the lender may enforce its security rights if repayments are not made. Compare both options carefully.
+
+## How CreditMax helps businesses arrange high-value loans
+
+CreditMax Loan Solution is a Mumbai-based loan consultancy with over 10 years of experience assisting businesses with financing requirements. We review the funding requirement, financial statements, banking profile and existing liabilities; identify suitable banks and NBFCs; assist with documents and applications; compare available terms; and coordinate sanction and disbursement.
+
+## Frequently asked questions
+
+### Can I get ₹1 crore with ₹2 crore annual turnover?
+It may be possible in eligible cases, but turnover alone cannot establish eligibility. Cash generation, existing debt and lender policy determine the final amount.
+### What CIBIL score is required?
+Above 750 is our preferred preliminary benchmark. Individual lenders may apply different requirements.
+### Is property collateral mandatory?
+No, eligible unsecured business term loans do not require property collateral. Personal guarantees or other contractual conditions may apply.
+### Can I apply if I already have business loans?
+Yes, subject to remaining repayment capacity and overall borrowing exposure.
+### Can a private limited company apply?
+Eligible private limited companies, proprietorships, partnerships and LLPs may apply, subject to lender requirements.
+### What interest rate can I expect?
+Strong profiles may receive indicative rates starting from 12.5% p.a., based on CreditMax's experience. Actual offers depend on lender assessment and prevailing terms.
+
+## Looking for a ₹1 crore business loan in Mumbai?
+
+If you operate an established business in Mumbai, Thane or Navi Mumbai, explore our [unsecured business loan options](/business-loan) or [discuss your funding requirement with CreditMax](/contact).
+
+CreditMax is a loan consultancy, not a direct lender. All eligibility criteria, rates, charges and repayment examples are indicative. Final approval and loan terms are determined by the respective bank or NBFC.
+    `,
+    author: 'CreditMax Team',
+    date: 'December 2, 2026',
+    readTime: '7 min read',
+    category: 'Business Loans',
+    image: 'https://images.pexels.com/photos/1181534/pexels-photo-1181534.jpeg?auto=compress&cs=tinysrgb&w=500&h=300&fit=crop',
+    slug: '1-crore-business-loan-without-collateral'
+  },
+  {
     id: 1,
     title: "10 Tips to Improve Your CIBIL Score Before Applying for a Loan",
     excerpt: "Understand your CIBIL report and ten practical ways to strengthen your credit profile before applying for a loan in India.",
