@@ -89,6 +89,35 @@ const BlogPost: React.FC = () => {
   const image = new URL(post.image, SITE).href;
   const parsedDate = Date.parse(post.date);
   const published = Number.isFinite(parsedDate) ? new Date(parsedDate).toISOString().slice(0, 10) : undefined;
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        url,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        headline: post.title,
+        description,
+        image: [image],
+        ...(published ? { datePublished: published } : {}),
+        author: { '@type': 'Organization', name: post.author },
+        publisher: { '@id': `${SITE}/#organization` },
+        isPartOf: { '@id': `${SITE}/#website` },
+        articleSection: post.category,
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
   const related = blogPosts.filter(p => p.id !== post.id).sort((a,b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0,3);
   const links = (serviceMap[post.slug] || ['business', 'emi']).map(key => services[key]);
   return (
@@ -109,6 +138,7 @@ const BlogPost: React.FC = () => {
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
       </Helmet>
+      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
       <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-blue-100 mb-6"><Link to="/" className="hover:underline">Home</Link><span>/</span><Link to="/blog" className="hover:underline">Blog</Link><span>/</span><span aria-current="page">{post.title}</span></nav>
