@@ -1,4 +1,6 @@
 import React from 'react';
+import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
 import { Users, CheckCircle, Clock, Shield, ArrowRight } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import EMICalculator from '../components/EMICalculator';
@@ -7,56 +9,65 @@ const HomeLoan: React.FC = () => {
   const features = [
     {
       icon: Users,
-      title: 'Dream Home',
-      description: 'Turn your dream of owning a home into reality',
+      title: 'Home Purchase Guidance',
+      description: 'Compare financing options for new and resale residential properties',
     },
     {
       icon: Clock,
-      title: 'Quick Approval',
-      description: 'Get approval in 24-48 hours with minimal documentation',
+      title: 'Application Assistance',
+      description: 'Support with documentation, lender selection and application follow-up',
     },
     {
       icon: Shield,
-      title: 'Low Interest Rates',
-      description: 'Competitive rates starting from 7.5% per annum',
+      title: 'Compare Interest Rates',
+      description: 'Compare indicative rates, fees and repayment terms across lenders',
     },
     {
       icon: CheckCircle,
-      title: 'High Loan Amount',
-      description: 'Get up to ₹10 crores for your dream home',
+      title: 'Need-Based Funding',
+      description: 'Funding based on repayment capacity and property valuation',
     },
   ];
 
   const eligibility = [
-    'Age between 21-65 years',
-    'Minimum income of ₹3 lakhs per annum',
-    'Good credit score (700+)',
-    'Stable employment for at least 2 years',
-    'Down payment of 10-20% of property value',
+    'Age and remaining working years as per lender policy',
+    'Stable income and sufficient repayment capacity',
+    'Credit history and existing loan obligations',
+    'Employment or business vintage as per lender requirements',
+    'Own contribution based on lender-approved property value and financing limits',
   ];
 
   const documents = [
     'Identity and address proof',
-    'Income proof (Salary slips, ITR)',
-    'Bank statements for last 6 months',
+    'Income proof: salary slips or ITR and business financials, as applicable',
+    'Recent bank statements as required by the lender',
     'Property documents',
-    'NOC from builder/society',
+    'Builder or society NOC, where applicable',
     'Passport size photographs',
   ];
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>Home Loan Consultant in Mumbai | CreditMax</title>
+        <meta name="description" content="Compare home loan options in Mumbai, Thane and Navi Mumbai with CreditMax. Get guidance on eligibility, documents, home purchase and balance transfers." />
+        <link rel="canonical" href="https://creditmax.in/home-loan" />
+        <meta property="og:url" content="https://creditmax.in/home-loan" />
+        <meta property="og:title" content="Home Loan Consultant in Mumbai | CreditMax" />
+        <meta property="og:description" content="Home loan guidance for salaried and self-employed borrowers in Mumbai, Thane and Navi Mumbai." />
+        <meta name="twitter:title" content="Home Loan Consultant in Mumbai | CreditMax" />
+        <meta name="twitter:description" content="Compare home loan options and get assistance with your application." />
+      </Helmet>
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-[#11999E] to-[#197278] text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Home Loan
+                Home Loan Consultant in Mumbai
               </h1>
               <p className="text-xl mb-8 text-[#cffafa]">
-                Turn your dream home into reality with our affordable home loans 
-                starting from 7.5% annual interest rate.
+                Buying a new or resale home in Mumbai, Thane or Navi Mumbai? CreditMax helps salaried and self-employed borrowers compare home loan options from banks and NBFCs, from application to disbursement.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
@@ -65,14 +76,16 @@ const HomeLoan: React.FC = () => {
                   <div className="text-sm text-white">Starting Rate</div>
                 </div>
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold text-white">₹10Cr</div>
-                  <div className="text-sm text-white">Max Amount</div>
+                  <div className="text-2xl font-bold text-white">Need-based</div>
+                  <div className="text-sm text-white">Loan Amount</div>
                 </div>
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
                   <div className="text-2xl font-bold text-white">30 Years</div>
-                  <div className="text-sm text-white">Max Tenure</div>
+                  <div className="text-sm text-white">Indicative Max Tenure</div>
                 </div>
               </div>
+              <p className="text-sm text-white mb-6">*Rates and tenure are indicative, subject to lender policy, eligibility and applicable charges. Approval is at the lender's discretion.</p>
+              <a href="#home-loan-enquiry" className="inline-flex items-center bg-white text-[#197278] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">Discuss Your Home Loan <ArrowRight className="ml-2 h-5 w-5" /></a>
             </div>
             <div className="relative">
               <div className="bg-white rounded-xl shadow-2xl p-8">
@@ -100,10 +113,10 @@ const HomeLoan: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Choose Our Home Loan?
+              Why Choose CreditMax for Your Home Loan?
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Make your dream of owning a home come true with our affordable home loan options
+              Get assistance with eligibility assessment, lender comparison and property documentation.
             </p>
           </div>
 
@@ -126,7 +139,7 @@ const HomeLoan: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Eligibility Criteria</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-8">Home Loan Eligibility Criteria</h2>
               <div className="space-y-4">
                 {eligibility.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -138,7 +151,7 @@ const HomeLoan: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Required Documents</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-8">Common Home Loan Documents</h2>
               <div className="space-y-4">
                 {documents.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -160,7 +173,7 @@ const HomeLoan: React.FC = () => {
               Home Loan Benefits
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Discover why our home loan is the perfect choice for your dream home
+              Compare borrowing costs, loan amounts and repayment periods before choosing a lender.
             </p>
           </div>
 
@@ -168,17 +181,17 @@ const HomeLoan: React.FC = () => {
             <div className="bg-white rounded-xl shadow-lg p-8 text-center">
               <div className="text-4xl font-bold text-[#2EC4B6] mb-4">7.5%*</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Low Interest Rate</h3>
-              <p className="text-gray-600">Starting from 7.5% annual interest rate</p>
+              <p className="text-gray-600">Indicative starting rate of 7.5% per annum, subject to lender terms</p>
             </div>
             <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-[#2EC4B6] mb-4">₹10Cr</div>
+              <div className="text-4xl font-bold text-[#2EC4B6] mb-4">Need-based</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">High Loan Amount</h3>
-              <p className="text-gray-600">Get up to ₹10 crores for your dream home</p>
+              <p className="text-gray-600">Funding based on repayment capacity and property valuation</p>
             </div>
             <div className="bg-white rounded-xl shadow-lg p-8 text-center">
               <div className="text-4xl font-bold text-[#2EC4B6] mb-4">30 Years</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Flexible Tenure</h3>
-              <p className="text-gray-600">Repayment tenure up to 30 years</p>
+              <p className="text-gray-600">Tenure up to 30 years where offered, subject to eligibility</p>
             </div>
           </div>
         </div>
@@ -201,12 +214,12 @@ const HomeLoan: React.FC = () => {
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Purchase Home Loan</h3>
               {/* Black font here as requested */}
               <p className="text-black mb-4">
-                Finance your dream home purchase with our competitive home loan rates.
+                Finance a new or resale residential property, subject to lender approval.
               </p>
               <ul className="space-y-2 text-sm text-gray-600">
-                <li>• Up to 90% financing</li>
+                <li>• Financing subject to applicable LTV limits</li>
                 <li>• Competitive interest rates</li>
-                <li>• Quick processing</li>
+                <li>• Application assistance</li>
               </ul>
             </div>
             <div className="bg-gray-50 rounded-xl p-8">
@@ -222,14 +235,22 @@ const HomeLoan: React.FC = () => {
               </ul>
             </div>
             <div className="bg-gray-50 rounded-xl p-8">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Home Loan Balance Transfer</h3>
+              <p className="text-black mb-4">Explore transferring an existing home loan to another lender and compare the total cost of switching.</p>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li>• Compare interest rates and fees</li>
+                <li>• Top-up may be available, subject to eligibility</li>
+              </ul>
+            </div>
+            <div className="bg-gray-50 rounded-xl p-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Home Improvement Loan</h3>
               {/* Black font here as requested */}
               <p className="text-black mb-4">
                 Renovate or improve your existing home with our home improvement loans.
               </p>
               <ul className="space-y-2 text-sm text-gray-600">
-                <li>• Quick approval</li>
-                <li>• Minimal documentation</li>
+                <li>• Lender assessment required</li>
+                <li>• Documentation as per lender policy</li>
                 <li>• Flexible tenure</li>
               </ul>
             </div>
@@ -237,17 +258,52 @@ const HomeLoan: React.FC = () => {
         </div>
       </section>
 
+      {/* Practical guidance and FAQs */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">How Much Home Loan Can You Get?</h2>
+          <p className="text-gray-700 mb-4">Lenders assess your income, existing EMIs, age, credit history and the property's accepted value. The eligible loan amount is generally limited by both repayment capacity and the applicable loan-to-value (LTV) limit.</p>
+          <div className="bg-white rounded-xl p-6 shadow-sm mb-6">
+            <h3 className="text-xl font-semibold mb-3">Illustrative example: ₹1 crore home</h3>
+            <p className="text-gray-700">If a lender accepts a property value of ₹1 crore and permits 75% financing, the property-based limit is ₹75 lakh. You would need at least ₹25 lakh from your own funds, plus applicable transaction costs. Your income-based eligibility may reduce the loan further. This is an example, not a quoted offer or universal LTV rule.</p>
+          </div>
+          <p className="text-gray-700">Use our <Link to="/emi-calculator" className="text-[#197278] underline font-semibold">home loan EMI calculator</Link> to compare repayments, or our <Link to="/debt-payoff" className="text-[#197278] underline font-semibold">loan prepayment calculator</Link> to explore potential interest savings.</p>
+        </div>
+      </section>
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Home Loan FAQs</h2>
+          <div className="space-y-4">
+            {[
+              ['Can self-employed individuals get a home loan?', 'Yes, subject to lender assessment of business vintage, income tax returns, financial statements, bank statements and repayment capacity.'],
+              ['Can I get a home loan for a resale flat in Mumbai?', 'Yes, eligible resale properties may be financed after legal, technical and credit checks. Society and title documents may be required.'],
+              ['How much down payment do I need?', 'It depends on the applicable LTV limit, lender valuation and your eligibility. Budget separately for stamp duty, registration and other applicable costs.'],
+              ['Can I transfer my existing home loan to another bank?', 'A balance transfer may be available subject to approval. Compare the remaining interest cost, fees and tenure before switching.'],
+              ['Can I apply before selecting a property?', 'Some lenders offer an in-principle assessment based on income and credit profile. Final sanction and disbursement depend on property checks and lender conditions.'],
+              ['How long does home loan approval take?', 'Timelines vary depending on documentation, income verification, credit appraisal, legal checks and property valuation.'],
+              ['Does CreditMax directly lend money?', 'No. CreditMax is a loan consultancy that assists with lender selection and applications. The bank or NBFC decides eligibility, sanction and disbursement.'],
+            ].map(([question, answer]) => (
+              <details key={question} className="border border-gray-200 rounded-lg p-5 bg-gray-50">
+                <summary className="font-semibold text-gray-900 cursor-pointer">{question}</summary>
+                <p className="text-gray-700 mt-3 leading-relaxed">{answer}</p>
+              </details>
+            ))}
+          </div>
+          <p className="text-sm text-gray-600 mt-8">A home loan is secured against property. Failure to repay may result in enforcement against the property. Review the lender's terms and all applicable charges before borrowing.</p>
+          <p className="text-gray-700 mt-4">Already own a property and need funds for business? Explore our <Link to="/mortgage-loan" className="text-[#197278] underline font-semibold">loan against property in Mumbai</Link>.</p>
+        </div>
+      </section>
+
       {/* Contact Form Section */}
-      <section className="py-20 bg-gray-50">
+      <section id="home-loan-enquiry" className="py-20 bg-gray-50 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Ready to Buy Your Dream Home?
+                Discuss Your Home Loan Requirement
               </h2>
               <p className="text-xl text-gray-600 mb-8">
-                Apply for a home loan today and make your dream of owning a home come true. 
-                Our experts will help you every step of the way.
+                Tell us about your property, income and funding requirement. We will help you identify suitable financing options and understand the application process.
               </p>
               <div className="space-y-6">
                 <div className="flex items-center space-x-4">
@@ -255,8 +311,8 @@ const HomeLoan: React.FC = () => {
                     <Clock className="h-6 w-6 text-[#2EC4B6]" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Quick Processing</h4>
-                    <p className="text-gray-600">Get approval in 24-48 hours</p>
+                    <h4 className="font-semibold text-gray-900">Application Support</h4>
+                    <p className="text-gray-600">Timelines depend on credit appraisal and property verification</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -265,7 +321,7 @@ const HomeLoan: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Low Interest Rates</h4>
-                    <p className="text-gray-600">Starting from 7.5% annual interest</p>
+                    <p className="text-gray-600">Compare indicative rates and applicable lender charges</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -274,7 +330,7 @@ const HomeLoan: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Expert Support</h4>
-                    <p className="text-gray-600">Dedicated support throughout the process</p>
+                    <p className="text-gray-600">Guidance throughout the loan application process</p>
                   </div>
                 </div>
               </div>
