@@ -72,8 +72,8 @@ const BusinessLoan: React.FC = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">12.5%*</div>
-                  <div className="text-sm">Preferential Rate</div>
+                  <div className="text-2xl font-bold">15%*</div>
+                  <div className="text-sm">Starting Rate</div>
                 </div>
                 <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
                   <div className="text-2xl font-bold">Need-based</div>
@@ -85,7 +85,8 @@ const BusinessLoan: React.FC = () => {
                 </div>
               </div>
               <p className="text-sm text-blue-100 mb-6">
-                *Preferential annual rates from 12.5% may be available from select banks for eligible unsecured term loans above ₹50 lakh from an individual bank. Not available to every borrower. Other rates and charges depend on lender policy, credit assessment and negotiation. The calculator uses an illustrative rate of 15%. Approval is at the lender's discretion.
+                *Indicative annual interest rate, subject to lender policy, borrower
+                eligibility and applicable charges. Approval is at the lender's discretion.
               </p>
               <a href="#business-loan-enquiry"
                 className="inline-flex items-center justify-center bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50">
@@ -228,29 +229,9 @@ const BusinessLoan: React.FC = () => {
             ))}
           </div>
           <p className="mt-6 text-gray-700">
-  Planning to raise substantial business funding? Read our guide on{' '}
-  <Link
-    to="/blog/1-crore-business-loan-without-collateral"
-    className="text-blue-700 underline"
-  >
-    how to get a ₹1 crore business loan without collateral
-  </Link>
-  . You can also explore our{' '}
-  <Link
-    to="/blog/business-loan-documentation-checklist"
-    className="text-blue-700 underline"
-  >
-    business loan documentation checklist
-  </Link>
-  {' '}or consider a{' '}
-  <Link
-    to="/mortgage-loan"
-    className="text-blue-700 underline"
-  >
-    loan against property
-  </Link>
-  {' '}if you have suitable collateral.
-</p>
+            Explore our <Link to="/blog/business-loan-documentation-checklist" className="text-blue-700 underline">business loan documentation checklist</Link>,
+            or compare a <Link to="/mortgage-loan" className="text-blue-700 underline">loan against property</Link> if you have suitable collateral.
+          </p>
         </div>
       </section>
 
