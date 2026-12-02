@@ -1,11 +1,10 @@
-const { SitemapStream, streamToPromise } = require('sitemap');
-const { writeFileSync } = require('fs');
 
-const sitemap = new SitemapStream({
-  hostname: 'https://creditmax.in'
-});
+const { readFileSync, writeFileSync, mkdirSync } = require('fs');
+const { join } = require('path');
 
-const pages = [
+const SITE = 'https://creditmax.in';
+
+const staticPages = [
   '/',
   '/business-loan',
   '/mortgage-loan',
@@ -15,28 +14,73 @@ const pages = [
   '/debt-payoff',
   '/blog',
   '/contact',
-  '/partner-program',
-
-    // Blog articles
-  '/blog/improve-credit-score-loan-approval',
-  '/blog/home-loan-vs-personal-loan',
-  '/blog/fixed-vs-floating-interest-rates',
-  '/blog/business-loan-documentation-checklist',
-  '/blog/emi-calculator-loan-repayment-planning',
-  '/blog/loan-against-property-complete-guide',
-  '/blog/1-crore-business-loan-without-collateral'
+  '/partner-program'
 ];
 
-pages.forEach(url => sitemap.write({ url }));
+try {
+  const source = readFileSync(
+    join(__dirname, 'src', 'data', 'blogPosts.ts'),
+    'utf8'
+  );
 
-sitemap.end();
+  const slugs = Array.from(
+    source.matchAll(
+      /^\s*["']?slug["']?\s*:\s*(['"])([a-z0-9]+(?:-[a-z0-9]+)*)\1\s*,?[ \t]*\r?$/gm
+    ),
+    match => match[2]
+  );
 
-streamToPromise(sitemap)
-  .then(data => {
-    writeFileSync('./public/sitemap.xml', data);
-    console.log('Sitemap generated successfully');
-  })
-  .catch(error => {
-    console.error('Sitemap generation failed:', error);
-    process.exitCode = 1;
-  });
+  const articleCount = Array.from(
+    source.matchAll(
+      /^\s*["']?id["']?\s*:\s*\d+\s*,[ \t]*\r?$/gm
+    )
+  ).length;
+
+  if (!slugs.length || slugs.length !== articleCount) {
+    throw new Error(
+      `Expected ${articleCount} blog slugs but found ${slugs.length}. Check blogPosts.ts formatting.`
+    );
+  }
+
+  const pages = [
+    ...staticPages,
+    ...slugs.map(slug => `/blog/${slug}`)
+  ];
+
+  if (new Set(pages).size !== pages.length) {
+    throw new Error('Duplicate sitemap URL detected.');
+  }
+
+  const escapeXml = value => value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+  const xml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    pages.map(page =>
+      `  <url><loc>${escapeXml(SITE + page)}</loc></url>`
+    ).join('\n') +
+    '\n</urlset>\n';
+
+  const publicDir = join(__dirname, 'public');
+
+  mkdirSync(publicDir, { recursive: true });
+
+  writeFileSync(
+    join(publicDir, 'sitemap.xml'),
+    xml,
+    'utf8'
+  );
+
+  console.log(
+    `Sitemap generated successfully: ${pages.length} URLs (${slugs.length} blog articles)`
+  );
+
+} catch (error) {
+  console.error('Sitemap generation failed:', error);
+  process.exitCode = 1;
+}
