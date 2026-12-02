@@ -5,6 +5,55 @@ import { Users, CheckCircle, Clock, Shield, ArrowRight } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import EMICalculator from '../components/EMICalculator';
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://creditmax.in/home-loan#service",
+      "url": "https://creditmax.in/home-loan",
+      "name": "Home loan consultancy in Mumbai",
+      "serviceType": "Home loan consultancy",
+      "description": "Assistance comparing home loan options for new and resale properties, including eligibility assessment, documentation and balance transfers.",
+      "provider": {
+        "@id": "https://creditmax.in/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mumbai"
+        },
+        {
+          "@type": "City",
+          "name": "Thane"
+        },
+        {
+          "@type": "City",
+          "name": "Navi Mumbai"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://creditmax.in/home-loan#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://creditmax.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Home Loan",
+          "item": "https://creditmax.in/home-loan"
+        }
+      ]
+    }
+  ]
+};
+
 const HomeLoan: React.FC = () => {
   const features = [
     {
@@ -58,11 +107,17 @@ const HomeLoan: React.FC = () => {
         <meta name="twitter:title" content="Home Loan Consultant in Mumbai | CreditMax" />
         <meta name="twitter:description" content="Compare home loan options and get assistance with your application." />
       </Helmet>
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-[#11999E] to-[#197278] text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
+              <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-white mb-6">
+                <Link to="/" className="hover:underline">Home</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Home Loan</span>
+              </nav>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 Home Loan Consultant in Mumbai
               </h1>
