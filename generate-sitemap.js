@@ -17,13 +17,14 @@ const pages = [
   '/contact',
   '/partner-program',
 
-  // Blog articles
+    // Blog articles
   '/blog/improve-credit-score-loan-approval',
   '/blog/home-loan-vs-personal-loan',
   '/blog/fixed-vs-floating-interest-rates',
   '/blog/business-loan-documentation-checklist',
   '/blog/emi-calculator-loan-repayment-planning',
-  '/blog/loan-against-property-complete-guide'
+  '/blog/loan-against-property-complete-guide',
+  '/blog/1-crore-business-loan-without-collateral'
 ];
 
 pages.forEach(url => sitemap.write({ url }));
