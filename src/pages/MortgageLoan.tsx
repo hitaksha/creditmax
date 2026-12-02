@@ -5,6 +5,47 @@ import { Shield, CheckCircle, Clock, TrendingUp, ArrowRight } from 'lucide-react
 import ContactForm from '../components/ContactForm';
 import EMICalculator from '../components/EMICalculator';
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://creditmax.in/mortgage-loan#service",
+      "url": "https://creditmax.in/mortgage-loan",
+      "name": "Loan against property consultancy in Mumbai",
+      "serviceType": "Loan against property consultancy",
+      "description": "Assistance comparing loans against residential, commercial and eligible industrial property, including eligibility, documentation and lender selection.",
+      "provider": {
+        "@id": "https://creditmax.in/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mumbai"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://creditmax.in/mortgage-loan#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://creditmax.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mortgage Loan",
+          "item": "https://creditmax.in/mortgage-loan"
+        }
+      ]
+    }
+  ]
+};
+
 const MortgageLoan: React.FC = () => {
   const features = [
     {
@@ -58,11 +99,17 @@ const MortgageLoan: React.FC = () => {
         <meta name="twitter:title" content="Loan Against Property in Mumbai | CreditMax" />
         <meta name="twitter:description" content="Compare property-backed financing options with CreditMax in Mumbai." />
       </Helmet>
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-green-900 to-green-700 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
+              <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-green-100 mb-6">
+                <Link to="/" className="hover:underline">Home</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Mortgage Loan</span>
+              </nav>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 Loan Against Property in Mumbai
               </h1>
