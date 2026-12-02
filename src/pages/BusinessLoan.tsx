@@ -228,9 +228,29 @@ const BusinessLoan: React.FC = () => {
             ))}
           </div>
           <p className="mt-6 text-gray-700">
-            Explore our <Link to="/blog/business-loan-documentation-checklist" className="text-blue-700 underline">business loan documentation checklist</Link>,
-            or compare a <Link to="/mortgage-loan" className="text-blue-700 underline">loan against property</Link> if you have suitable collateral.
-          </p>
+  Planning to raise substantial business funding? Read our guide on{' '}
+  <Link
+    to="/blog/1-crore-business-loan-without-collateral"
+    className="text-blue-700 underline"
+  >
+    how to get a ₹1 crore business loan without collateral
+  </Link>
+  . You can also explore our{' '}
+  <Link
+    to="/blog/business-loan-documentation-checklist"
+    className="text-blue-700 underline"
+  >
+    business loan documentation checklist
+  </Link>
+  {' '}or consider a{' '}
+  <Link
+    to="/mortgage-loan"
+    className="text-blue-700 underline"
+  >
+    loan against property
+  </Link>
+  {' '}if you have suitable collateral.
+</p>
         </div>
       </section>
 
