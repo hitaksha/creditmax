@@ -1,13 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { Send, CheckCircle } from 'lucide-react';
+import { trackLoanEnquiry } from '../lib/analytics';
+import { normalizePhone } from '../lib/phone';
 
 const initialForm = { name: '', phone: '', email: '', loanType: '', amount: '', message: '' };
-
-function normalizePhone(value: string): string | null {
-  const cleaned = value.trim().replace(/[\s()-]/g, '');
-  const local = cleaned.replace(/^(?:\+91|91|0)(?=[6-9]\d{9}$)/, '');
-  return /^[6-9]\d{9}$/.test(local) ? local : null;
-}
 
 const fieldClass = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent';
 
@@ -30,6 +26,10 @@ const ContactForm: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting.current) return;
+    if (!formData.name.trim()) {
+      setSubmitError('Enter your full name.');
+      return;
+    }
     const phone = normalizePhone(formData.phone);
     if (!phone) {
       setPhoneError('Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.');
@@ -46,18 +46,10 @@ const ContactForm: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, phone })
       });
-      if (!response.ok) throw new Error('Email failed to send');
+      if (!response.ok || (await response.json()).success !== true) throw new Error('Email failed to send');
       setIsSubmitted(true);
       setFormData(initialForm);
-      // Send only non-personal event data to Google Analytics.
-      try {
-        const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-        if (typeof gtag === 'function') {
-          gtag('event', 'generate_lead', { loan_type: formData.loanType || 'unspecified', form_name: 'loan_enquiry' });
-        }
-      } catch {
-        // Analytics failure must not affect a successful enquiry.
-      }
+      trackLoanEnquiry(formData.loanType);
     } catch {
       setSubmitError('Message failed. Please try again or contact us at info@creditmax.in.');
     } finally {
@@ -83,7 +75,7 @@ const ContactForm: React.FC = () => {
     <div>
       <h3 className="text-2xl font-bold text-gray-900 mb-2">Get a Free Quote</h3>
       <p className="text-sm text-gray-600 mb-6">Loan assistance for eligible borrowers in India.</p>
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form method="post" onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
           <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" className={fieldClass} placeholder="Enter your full name" />

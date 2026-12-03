@@ -1,7 +1,8 @@
+import StructuredData from '../components/StructuredData';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { Calendar, User, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Calendar, User, Clock, ArrowRight } from 'lucide-react';
 import { blogPosts } from '../data/blogPosts';
 
 const SITE = 'https://creditmax.in';
@@ -34,6 +35,7 @@ const formatContent = (content: string, title: string) => {
   const lines = content.split(/\r?\n/);
   const output: React.ReactNode[] = [];
   let i = 0;
+  let tableNumber = 0;
   const cells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
   const separator = (line: string) => cells(line).every(c => /^:?-{3,}:?$/.test(c));
   while (i < lines.length) {
@@ -45,7 +47,8 @@ const formatContent = (content: string, title: string) => {
       const rows: string[][] = [];
       i += 2;
       while (i < lines.length && lines[i].includes('|') && lines[i].trim()) { rows.push(cells(lines[i])); i++; }
-      output.push(<div key={key} className="overflow-x-auto mb-6"><table className="w-full border-collapse text-sm sm:text-base"><thead className="bg-blue-50"><tr>{headers.map((c,j) => <th key={j} scope="col" className="border border-gray-300 px-3 py-2 text-left">{inline(c)}</th>)}</tr></thead><tbody>{rows.map((row,j) => <tr key={j}>{headers.map((_,k) => <td key={k} className="border border-gray-300 px-3 py-2">{inline(row[k] || '')}</td>)}</tr>)}</tbody></table></div>);
+      tableNumber++;
+      output.push(<div key={key} role="region" aria-label={`Article table ${tableNumber}`} tabIndex={0} className="overflow-x-auto mb-6"><table className="w-full border-collapse text-sm sm:text-base"><thead className="bg-blue-50"><tr>{headers.map((c,j) => <th key={j} scope="col" className="border border-gray-300 px-3 py-2 text-left">{inline(c)}</th>)}</tr></thead><tbody>{rows.map((row,j) => <tr key={j}>{headers.map((_,k) => <td key={k} className="border border-gray-300 px-3 py-2">{inline(row[k] || '')}</td>)}</tr>)}</tbody></table></div>);
       continue;
     }
     if (/^[-*]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
@@ -101,7 +104,7 @@ const BlogPost: React.FC = () => {
         description,
         image: [image],
         ...(published ? { datePublished: published } : {}),
-        author: { '@type': 'Organization', name: post.author },
+        ...(post.author === 'CreditMax Team' ? { author: { '@type': 'Organization', name: post.author, url: SITE } } : {}),
         publisher: { '@id': `${SITE}/#organization` },
         isPartOf: { '@id': `${SITE}/#website` },
         articleSection: post.category,
@@ -131,14 +134,13 @@ const BlogPost: React.FC = () => {
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta property="og:image" content={image} />
-        <meta property="og:locale" content="en_IN" />
         {published && <meta property="article:published_time" content={published} />}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
       </Helmet>
-      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+      <StructuredData data={articleSchema} />
       <section className="bg-white text-gray-900 py-6 md:py-12 border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav

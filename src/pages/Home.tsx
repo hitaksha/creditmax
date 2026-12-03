@@ -79,10 +79,12 @@ const Home: React.FC = () => {
     />
     <link rel="canonical" href="https://creditmax.in/" />
     <meta property="og:url" content="https://creditmax.in/" />
-    <meta
-      property="og:title"
-      content="CreditMax | Loan Consultant in Mumbai"
-    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CreditMax | Loan Consultant in Mumbai" />
+    <meta property="og:description" content="Business, mortgage, home and personal loan consultancy for SMEs and individuals in India." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CreditMax | Loan Consultant in Mumbai" />
+    <meta name="twitter:description" content="Helping Indian businesses and individuals find suitable loan solutions." />
   </Helmet>
 
   {/* Hero Section */}

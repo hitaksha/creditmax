@@ -1,3 +1,4 @@
+import StructuredData from '../components/StructuredData';
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
@@ -99,7 +100,7 @@ const MortgageLoan: React.FC = () => {
         <meta name="twitter:title" content="Loan Against Property in Mumbai | CreditMax" />
         <meta name="twitter:description" content="Compare property-backed financing options with CreditMax in Mumbai." />
       </Helmet>
-      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <StructuredData data={serviceSchema} />
       {/* Hero Section */}
       <section className="bg-white lg:bg-gradient-to-r lg:from-green-900 lg:to-green-700 text-gray-900 lg:text-white py-6 md:py-12 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -148,7 +149,7 @@ const MortgageLoan: React.FC = () => {
                   <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Shield className="h-8 w-8 text-green-600" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900">Mortgage Calculator</h3>
+                  <h2 className="text-xl font-bold text-gray-900">Mortgage Calculator</h2>
                 </div>
                 <EMICalculator 
                   defaultPrincipal={2000000}
@@ -314,7 +315,7 @@ const MortgageLoan: React.FC = () => {
                     <Clock className="h-6 w-6 text-green-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Application Support</h4>
+                    <h3 className="font-semibold text-gray-900">Application Support</h3>
                     <p className="text-gray-600">Assistance with lender requirements and documentation</p>
                   </div>
                 </div>
@@ -323,7 +324,7 @@ const MortgageLoan: React.FC = () => {
                     <Shield className="h-6 w-6 text-green-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Property-backed Financing</h4>
+                    <h3 className="font-semibold text-gray-900">Property-backed Financing</h3>
                     <p className="text-gray-600">Compare property-backed loan options and applicable charges</p>
                   </div>
                 </div>
@@ -332,7 +333,7 @@ const MortgageLoan: React.FC = () => {
                     <TrendingUp className="h-6 w-6 text-green-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">High Loan Amount</h4>
+                    <h3 className="font-semibold text-gray-900">High Loan Amount</h3>
                     <p className="text-gray-600">Loan amount depends on valuation, repayment capacity and lender policy</p>
                   </div>
                 </div>

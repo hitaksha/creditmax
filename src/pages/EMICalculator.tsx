@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Calculator, Info } from 'lucide-react';
-import jsPDF from 'jspdf';
 import { Helmet } from 'react-helmet';
+import { trackEvent } from '../lib/analytics';
+import { useEmiTracking } from '../lib/useEmiTracking';
+import { monthlyPayment } from '../lib/loanMath';
 
 // For UI display
-const formatCurrency = (amount) =>
+const formatCurrency = (amount: number) =>
   Number.isFinite(amount) && amount !== 0
     ? new Intl.NumberFormat('en-IN', {
         style: 'currency',
@@ -14,12 +16,12 @@ const formatCurrency = (amount) =>
     : '-';
 
 // For PDF export: use Rs. instead of ₹
-const formatCurrencyPDF = (amount) =>
+const formatCurrencyPDF = (amount: number) =>
   Number.isFinite(amount) && amount !== 0
     ? 'Rs. ' + amount.toLocaleString('en-IN', { maximumFractionDigits: 0 })
     : '-';
 
-const numberToWords = (num) => {
+const numberToWords = (num: string) => {
   if (!num || isNaN(Number(num))) return '';
   const n = Number(num);
   if (n === 0) return 'zero';
@@ -31,7 +33,7 @@ const numberToWords = (num) => {
   return `${Math.floor(n / 10000000)} crore${n % 10000000 !== 0 ? ' ' + (n % 10000000) : ''}`;
 };
 
-function calculateNumbers(principal, rate, tenure, processingFeePercent) {
+function calculateNumbers(principal: string, rate: string, tenure: string, processingFeePercent: string) {
   const valid = Number.isFinite(Number(principal)) && Number(principal) > 0 && Number(rate) >= 1 && Number(rate) <= 25 && Number(tenure) >= 1 && Number(tenure) <= 30 && Number.isInteger(Number(tenure) * 12) && Number(processingFeePercent) >= 0 && Number(processingFeePercent) <= 5;
   if (!valid) {
     return {
@@ -47,13 +49,8 @@ function calculateNumbers(principal, rate, tenure, processingFeePercent) {
   const t = Number(tenure);
   const f = Number(processingFeePercent) || 0;
 
-  const monthlyRate = r / 100 / 12;
   const n = t * 12;
-  const emi =
-    monthlyRate === 0
-      ? p / n
-      : (p * monthlyRate * Math.pow(1 + monthlyRate, n)) /
-        (Math.pow(1 + monthlyRate, n) - 1);
+  const emi = monthlyPayment(p, r, n);
 
   const totalAmount = emi * n;
   const totalInterest = totalAmount - p;
@@ -69,7 +66,7 @@ function calculateNumbers(principal, rate, tenure, processingFeePercent) {
   };
 }
 
-const getAmortizationSchedule = (principal, rate, tenure, emi) => {
+const getAmortizationSchedule = (principal: string, rate: string, tenure: string, emi: number) => {
   if (
     !principal ||
     !rate ||
@@ -86,8 +83,7 @@ const getAmortizationSchedule = (principal, rate, tenure, emi) => {
   const schedule = [];
   for (let i = 1; i <= months; i++) {
     const interest = balance * monthlyRate;
-    let principalComp = emi - interest;
-    if (balance < principalComp) principalComp = balance;
+    const principalComp = i === months ? balance : Math.min(balance, emi - interest);
     schedule.push({
       month: i,
       principalPaid: principalComp,
@@ -100,7 +96,7 @@ const getAmortizationSchedule = (principal, rate, tenure, emi) => {
   return schedule;
 };
 
-const handleExportPDF = ({
+const exportPDF = async ({
   principal,
   rate,
   tenure,
@@ -111,7 +107,14 @@ const handleExportPDF = ({
   gstOnFee,
   totalAmount,
   schedule,
+}: ReturnType<typeof calculateNumbers> & {
+  principal: string;
+  rate: string;
+  tenure: string;
+  processingFeePercent: string;
+  schedule: ReturnType<typeof getAmortizationSchedule>;
 }) => {
+  const { default: jsPDF } = await import('jspdf');
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -167,11 +170,13 @@ const handleExportPDF = ({
     doc.text(`${row.month}`, 15, y);
     doc.text(formatCurrencyPDF(row.principalPaid), 40, y);
     doc.text(formatCurrencyPDF(row.interestPaid), 75, y);
-    doc.text(formatCurrencyPDF(row.closingBalance), 110, y);
+    doc.text(row.closingBalance === 0 ? 'Rs. 0' : formatCurrencyPDF(row.closingBalance), 110, y);
     y += 7;
   });
 
-  doc.save('EMI-Amortization-Summary.pdf');
+  const fileName = 'EMI-Amortization-Summary.pdf';
+  await doc.save(fileName, { returnPromise: true });
+  trackEvent('pdf_download', { calculator: 'emi', file_name: fileName });
 };
 
 const EMICalculator = () => {
@@ -179,31 +184,25 @@ const EMICalculator = () => {
   const [rate, setRate] = useState('');
   const [tenure, setTenure] = useState('');
   const [processingFeePercent, setProcessingFeePercent] = useState('');
-  const [emi, setEmi] = useState(0);
-  const [totalAmount, setTotalAmount] = useState(0);
-  const [totalInterest, setTotalInterest] = useState(0);
-  const [processingFee, setProcessingFee] = useState(0);
-  const [gstOnFee, setGstOnFee] = useState(0);
-  const [schedule, setSchedule] = useState([]);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState(false);
+  const result = calculateNumbers(principal, rate, tenure, processingFeePercent);
+  const { emi, totalAmount, totalInterest, processingFee, gstOnFee } = result;
+  const schedule = getAmortizationSchedule(principal, rate, tenure, emi);
 
-  useEffect(() => {
-    const {
-      emi: calcEmi,
-      totalAmount: calcTotalAmount,
-      totalInterest: calcTotalInterest,
-      processingFee: calcProcessingFee,
-      gstOnFee: calcGST,
-    } = calculateNumbers(principal, rate, tenure, processingFeePercent);
+  useEmiTracking('standalone', [principal, rate, tenure, processingFeePercent], emi > 0);
 
-    setEmi(calcEmi);
-    setTotalAmount(calcTotalAmount);
-    setTotalInterest(calcTotalInterest);
-    setProcessingFee(calcProcessingFee);
-    setGstOnFee(calcGST);
-
-    const amort = getAmortizationSchedule(principal, rate, tenure, calcEmi);
-    setSchedule(amort);
-  }, [principal, rate, tenure, processingFeePercent]);
+  const handleExport = async () => {
+    setExporting(true);
+    setExportError(false);
+    try {
+      await exportPDF({ principal, rate, tenure, processingFeePercent, ...result, schedule });
+    } catch {
+      setExportError(true);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const handleReset = () => {
     setPrincipal('');
@@ -266,6 +265,7 @@ const EMICalculator = () => {
                   />
                   <input
                     type="range"
+                    aria-label="Loan amount slider"
                     min="100000"
                     max="10000000"
                     step="10000"
@@ -294,6 +294,7 @@ const EMICalculator = () => {
                   />
                   <input
                     type="range"
+                    aria-label="Annual interest rate slider"
                     min="1"
                     max="25"
                     step="0.01"
@@ -321,6 +322,7 @@ const EMICalculator = () => {
                   />
                   <input
                     type="range"
+                    aria-label="Loan tenure slider"
                     min="1"
                     max="30"
                     step="1"
@@ -351,6 +353,7 @@ const EMICalculator = () => {
                   />
                   <input
                     type="range"
+                    aria-label="Processing fee slider"
                     min="0"
                     max="5"
                     step="0.01"
@@ -369,14 +372,14 @@ const EMICalculator = () => {
           </div>
           <div className="space-y-4 md:space-y-8 min-w-0">
             <div className="bg-white rounded-xl border border-gray-100 shadow-sm md:shadow-lg p-4 sm:p-6 md:p-8 min-w-0">
-              <h3 className="text-xl md:text-2xl font-semibold text-gray-900 mb-3 md:mb-5">Monthly EMI</h3>
+              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-3 md:mb-5">Monthly EMI</h2>
               <div className="text-3xl md:text-4xl font-bold text-blue-600 mb-3 break-words">
                 {emi ? formatCurrency(emi) : '-'}
               </div>
               <p className="text-base md:text-lg text-gray-600">Your monthly installment</p>
             </div>
             <div className="bg-white rounded-xl border border-gray-100 shadow-sm md:shadow-lg p-4 sm:p-6 md:p-8 min-w-0">
-              <h3 className="text-xl md:text-2xl font-semibold text-gray-900 mb-3 md:mb-5">Loan Summary</h3>
+              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-3 md:mb-5">Loan Summary</h2>
               <div className="space-y-3 md:space-y-4 text-sm md:text-lg">
                 <div className="flex justify-between gap-3">
                   <span className="text-gray-600">Principal Amount</span>
@@ -400,47 +403,17 @@ const EMICalculator = () => {
                 </div>
               </div>
               <button
-                onClick={() =>
-                  handleExportPDF({
-                    principal,
-                    rate,
-                    tenure,
-                    processingFeePercent,
-                    emi,
-                    totalInterest,
-                    processingFee,
-                    gstOnFee,
-                    totalAmount,
-                    schedule,
-                  })
-                }
-                disabled={
-                  !(
-                    principal &&
-                    rate &&
-                    tenure &&
-                    emi &&
-                    schedule &&
-                    schedule.length > 0
-                  )
-                }
-                className={`mt-5 md:mt-8 w-full py-3 rounded-lg text-white text-base md:text-lg font-semibold
-                  ${
-                    principal &&
-                    rate &&
-                    tenure &&
-                    emi &&
-                    schedule &&
-                    schedule.length > 0
-                      ? 'bg-blue-600 hover:bg-blue-700 cursor-pointer'
-                      : 'bg-blue-600 opacity-50 cursor-not-allowed'
-                  }`}
+                type="button"
+                onClick={handleExport}
+                disabled={exporting || !schedule.length}
+                className="mt-5 md:mt-8 w-full py-3 rounded-lg bg-blue-600 text-white text-base md:text-lg font-semibold enabled:hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Export PDF Summary
+                {exporting ? 'Preparing PDF…' : 'Export PDF Summary'}
               </button>
+              {exportError && <p role="alert" className="mt-2 text-sm text-red-700">PDF export failed. Please try again.</p>}
             </div>
             <div className="bg-white rounded-xl border border-gray-100 shadow-sm md:shadow-lg p-4 sm:p-6 md:p-8 min-w-0">
-              <h3 className="text-xl md:text-2xl font-semibold text-gray-900 mb-3 md:mb-5">Loan Breakdown</h3>
+              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-3 md:mb-5">Loan Breakdown</h2>
               <div className="space-y-4 md:space-y-5 text-sm md:text-lg">
                 {loanBreakdown.map(
                   (item, index) =>
@@ -468,7 +441,7 @@ const EMICalculator = () => {
               <div className="flex items-start space-x-3">
                 <Info className="h-6 w-6 text-blue-600 mt-1 flex-shrink-0" />
                 <div>
-                  <h4 className="font-semibold text-blue-900 mb-2 text-lg md:text-xl">Important Note</h4>
+                  <h2 className="font-semibold text-blue-900 mb-2 text-lg md:text-xl">Important Note</h2>
                   <p className="text-blue-800">
                     This is an indicative calculation. Actual EMI may vary based on the bank's
                     terms and conditions, processing fees, and other charges.
@@ -481,7 +454,7 @@ const EMICalculator = () => {
         <div className="mt-6 md:mt-16 bg-white rounded-xl border border-gray-100 shadow-sm md:shadow-lg p-4 sm:p-6 md:p-8 min-w-0">
           <h2 className="text-xl md:text-3xl font-bold text-gray-900 mb-6">Loan Amortization Schedule</h2>
           {schedule && schedule.length > 0 ? (
-            <div className="overflow-auto max-w-full max-h-[28rem] border rounded-lg text-sm md:text-lg">
+            <div role="region" aria-label="Loan amortization schedule" tabIndex={0} className="overflow-auto max-w-full max-h-[28rem] border rounded-lg text-sm md:text-lg">
               <table className="min-w-[540px] w-full whitespace-nowrap">
                 <thead className="bg-gray-100 sticky top-0">
                   <tr>
@@ -497,7 +470,7 @@ const EMICalculator = () => {
                       <td className="px-3 md:px-4 py-2">{row.month}</td>
                       <td className="px-3 md:px-4 py-2">{formatCurrency(row.principalPaid)}</td>
                       <td className="px-3 md:px-4 py-2">{formatCurrency(row.interestPaid)}</td>
-                      <td className="px-3 md:px-4 py-2">{formatCurrency(row.closingBalance)}</td>
+                      <td className="px-3 md:px-4 py-2">{row.closingBalance === 0 ? '₹0' : formatCurrency(row.closingBalance)}</td>
                     </tr>
                   ))}
                 </tbody>

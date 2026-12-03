@@ -1,3 +1,4 @@
+import StructuredData from '../components/StructuredData';
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
@@ -107,7 +108,7 @@ const HomeLoan: React.FC = () => {
         <meta name="twitter:title" content="Home Loan Consultant in Mumbai | CreditMax" />
         <meta name="twitter:description" content="Compare home loan options and get assistance with your application." />
       </Helmet>
-      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <StructuredData data={serviceSchema} />
       {/* Hero Section */}
       <section className="bg-white lg:bg-gradient-to-r lg:from-[#11999E] lg:to-[#197278] text-gray-900 lg:text-white py-6 md:py-12 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -156,7 +157,7 @@ const HomeLoan: React.FC = () => {
                   <div className="bg-[#E0F4F3] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Users className="h-8 w-8 text-[#11999E]" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900">Home Loan Calculator</h3>
+                  <h2 className="text-xl font-bold text-gray-900">Home Loan Calculator</h2>
                 </div>
                 <EMICalculator 
                   defaultPrincipal={3000000}
@@ -374,7 +375,7 @@ const HomeLoan: React.FC = () => {
                     <Clock className="h-6 w-6 text-[#2EC4B6]" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Application Support</h4>
+                    <h3 className="font-semibold text-gray-900">Application Support</h3>
                     <p className="text-gray-600">Timelines depend on credit appraisal and property verification</p>
                   </div>
                 </div>
@@ -383,7 +384,7 @@ const HomeLoan: React.FC = () => {
                     <Shield className="h-6 w-6 text-[#2EC4B6]" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Low Interest Rates</h4>
+                    <h3 className="font-semibold text-gray-900">Low Interest Rates</h3>
                     <p className="text-gray-600">Compare indicative rates and applicable lender charges</p>
                   </div>
                 </div>
@@ -392,7 +393,7 @@ const HomeLoan: React.FC = () => {
                     <Users className="h-6 w-6 text-[#2EC4B6]" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Expert Support</h4>
+                    <h3 className="font-semibold text-gray-900">Expert Support</h3>
                     <p className="text-gray-600">Guidance throughout the loan application process</p>
                   </div>
                 </div>

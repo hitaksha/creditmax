@@ -1,4 +1,6 @@
 import React from 'react';
+import { Helmet } from 'react-helmet';
+import { trackContactClick } from '../lib/analytics';
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 
@@ -41,6 +43,11 @@ const Contact: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>Contact CreditMax | Loan Enquiries in Mumbai</title>
+        <meta name="description" content="Contact CreditMax for help assessing and comparing business, mortgage, home and personal loan options in Mumbai, Thane and Navi Mumbai." />
+        <link rel="canonical" href="https://creditmax.in/contact" />
+      </Helmet>
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,7 +72,7 @@ const Contact: React.FC = () => {
                 <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
                   <item.icon className="h-8 w-8 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
+                <h2 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h2>
                 <p className="text-gray-700 font-medium mb-2">{item.info}</p>
                 <p className="text-sm text-gray-500">{item.description}</p>
               </div>
@@ -118,20 +125,19 @@ const Contact: React.FC = () => {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <a
- 		     href="tel:+919987593277"
- 		     aria-label="Call CreditMax for loan assistance"
-  		     className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-center"
-		  >
-  		     Call Now
-		  </a>
-		  <a
-  		     href="mailto:info@creditmax.in"
-		     aria-label="Email CreditMax for business loan support"
-  		     className="border border-blue-600 text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-center"
-		  >
-  		     Email Us
-		  </a>
-
+                    href="tel:+919987593277"
+                    onClick={() => trackContactClick('phone_click', 'contact')}
+                    className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-center"
+                  >
+                    Call Now
+                  </a>
+                  <a
+                    href="mailto:info@creditmax.in"
+                    onClick={() => trackContactClick('email_click', 'contact')}
+                    className="border border-blue-600 text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-center"
+                  >
+                    Email Us
+                  </a>
                 </div>
               </div>
             </div>

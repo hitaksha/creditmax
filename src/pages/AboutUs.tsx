@@ -1,3 +1,4 @@
+import StructuredData from '../components/StructuredData';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
@@ -38,7 +39,7 @@ const AboutUs: React.FC = () => (
       <meta name="twitter:title" content="About CreditMax Loan Solution" />
       <meta name="twitter:description" content={description} />
     </Helmet>
-    <script type="application/ld+json">{JSON.stringify(schema)}</script>
+    <StructuredData data={schema} />
     <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="flex gap-2 text-sm text-blue-100 mb-8"><Link to="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span><span aria-current="page">About Us</span></nav>

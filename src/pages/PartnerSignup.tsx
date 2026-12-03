@@ -1,7 +1,16 @@
-// src/pages/PartnerSignup.tsx
+import React, { useRef, useState } from 'react';
+import { send } from 'emailjs-com';
+import { Helmet } from 'react-helmet';
+import { trackEvent } from '../lib/analytics';
+import { normalizePhone } from '../lib/phone';
 
-import React, { useState } from 'react';
-import { send } from 'emailjs-com'; // npm install emailjs-com
+const metadata = (
+  <Helmet>
+    <title>Partner Signup | CreditMax Circle</title>
+    <meta name="description" content="Register your interest in CreditMax Circle, the loan referral partnership program for professionals and businesses." />
+    <link rel="canonical" href="https://creditmax.in/partner-signup" />
+  </Helmet>
+);
 
 export default function PartnerSignup() {
   const [formData, setFormData] = useState({
@@ -11,32 +20,37 @@ export default function PartnerSignup() {
     city: '',
     message: '',
   });
+  const submitting = useRef(false);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const [phoneError, setPhoneError] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData(previous => ({ ...previous, [name]: value }));
+    if (name === 'phone') setPhoneError('');
+    setError(null);
   };
 
-  const isValid = () => {
-    return (
-      formData.fullName.trim() !== '' &&
-      formData.email.trim() !== '' &&
-      formData.phone.trim() !== '' &&
-      formData.city.trim() !== ''
-    );
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting.current) return;
     setError(null);
 
-    if (!isValid()) {
+    if (!formData.fullName.trim() || !formData.city.trim()) {
       setError('Please fill all required fields.');
       return;
     }
+    const phone = normalizePhone(formData.phone);
+    if (!phone) {
+      setPhoneError('Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.');
+      phoneRef.current?.focus();
+      return;
+    }
 
+    submitting.current = true;
     setLoading(true);
 
     try {
@@ -46,13 +60,14 @@ export default function PartnerSignup() {
         {
           fullName: formData.fullName,
           email: formData.email,
-          phone: formData.phone,
+          phone,
           city: formData.city,
           message: formData.message || 'No message',
         },
         '0qLcjtkRvC58X7aXp' // replace with your EmailJS Public Key
       );
       setSubmitted(true);
+      trackEvent('partner_signup', { form_name: 'partner_signup' });
       setFormData({
         fullName: '',
         email: '',
@@ -60,18 +75,19 @@ export default function PartnerSignup() {
         city: '',
         message: '',
       });
-    } catch (err) {
+    } catch {
       setError('Failed to send message. Please try again later.');
-      console.error(err);
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   };
 
   if (submitted) {
     return (
-      <div className="max-w-lg mx-auto p-8 bg-white rounded-lg shadow mt-12 text-center">
-        <h2 className="text-2xl font-bold mb-4 text-blue-700">Thank you for joining CreditMax Sangh!</h2>
+      <div className="max-w-lg mx-auto p-8 bg-white rounded-lg shadow mt-12 text-center" role="status">
+        {metadata}
+        <h1 className="text-2xl font-bold mb-4 text-blue-700">Thank you for joining CreditMax Circle!</h1>
         <p>We will contact you shortly to start your partnership journey.</p>
       </div>
     );
@@ -79,10 +95,11 @@ export default function PartnerSignup() {
 
   return (
     <div className="max-w-lg mx-auto bg-white p-8 rounded-lg shadow mt-12">
+      {metadata}
       <h1 className="text-3xl font-bold mb-6 text-blue-700 text-center">Partner Signup Form</h1>
-      {error && <div className="bg-red-100 text-red-700 p-3 mb-4 rounded">{error}</div>}
+      {error && <div role="alert" className="bg-red-100 text-red-700 p-3 mb-4 rounded">{error}</div>}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form method="post" onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label htmlFor="fullName" className="block text-gray-700 font-semibold mb-1">
             Full Name <span className="text-red-500">*</span>
@@ -120,17 +137,20 @@ export default function PartnerSignup() {
             Phone Number <span className="text-red-500">*</span>
           </label>
           <input
+            ref={phoneRef}
             id="phone"
             name="phone"
             type="tel"
             value={formData.phone}
             onChange={handleChange}
             required
-            pattern="[0-9]{10}"
-            title="Enter 10-digit phone number"
+            autoComplete="tel-national"
+            aria-invalid={!!phoneError}
+            aria-describedby="partner-phone-help"
             className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Enter your phone number"
           />
+          <p id="partner-phone-help" className="mt-2 text-sm text-red-700" aria-live="polite">{phoneError}</p>
         </div>
 
         <div>
