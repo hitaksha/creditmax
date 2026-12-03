@@ -7,6 +7,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 
 import Home from './pages/Home';
+import AboutUs from './pages/AboutUs';
 import BusinessLoan from './pages/BusinessLoan';
 import MortgageLoan from './pages/MortgageLoan';
 import HomeLoan from './pages/HomeLoan';
@@ -29,6 +30,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about-us" element={<AboutUs />} />
           <Route path="/business-loan" element={<BusinessLoan />} />
           <Route path="/mortgage-loan" element={<MortgageLoan />} />
           <Route path="/home-loan" element={<HomeLoan />} />
