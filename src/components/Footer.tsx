@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
               <span className="text-2xl font-bold">CreditMax</span>
             </div>
             <p className="text-gray-300">
-              Your trusted partner for all types of loans with competitive rates and quick approvals.
+              Mumbai-based loan consultancy established in 2015, backed by 15+ years of industry experience and a network of 30+ banks and NBFCs.
             </p>
             <div className="flex space-x-4">
               <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
@@ -41,6 +41,11 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+              <li>
+               <Link to="/about-us" className="text-gray-300 hover:text-white transition-colors">
+                 About Us
+               </Link>
+              </li>  
                 <Link to="/business-loan" className="text-gray-300 hover:text-white transition-colors">
                   Business Loan
                 </Link>
@@ -113,7 +118,7 @@ const Footer: React.FC = () => {
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center">
           <p className="text-gray-400 text-sm">
-            © 2024 CreditMax. All rights reserved. | Privacy Policy | Terms of Service
+            © {new Date().getFullYear()} CreditMax. All rights reserved. | Privacy Policy | Terms of Service
           </p>
         </div>
       </div>
