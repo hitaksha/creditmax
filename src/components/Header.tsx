@@ -7,17 +7,18 @@ const Header: React.FC = () => {
   const location = useLocation();
 
   // Insert "Partner Program" after "EMI Calculator"
-  const navigation = [
-    { name: 'Home', href: '/' },
-    { name: 'Business Loan', href: '/business-loan' },
-    { name: 'Mortgage Loan', href: '/mortgage-loan' },
-    { name: 'Home Loan', href: '/home-loan' },
-    { name: 'Personal Loan', href: '/personal-loan' },
-    { name: 'EMI Calculator', href: '/emi-calculator' },
-    { name: 'Partner Program', href: '/partner-program' }, // New menu item
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: '/contact' },
-  ];
+const navigation = [
+  { name: 'Home', href: '/' },
+  { name: 'About Us', href: '/about-us' },
+  { name: 'Business Loan', href: '/business-loan' },
+  { name: 'Mortgage Loan', href: '/mortgage-loan' },
+  { name: 'Home Loan', href: '/home-loan' },
+  { name: 'Personal Loan', href: '/personal-loan' },
+  { name: 'EMI Calculator', href: '/emi-calculator' },
+  { name: 'Partner Program', href: '/partner-program' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Contact', href: '/contact' },
+];
 
   return (
     <header className="bg-white shadow-lg sticky top-0 z-50">
@@ -55,7 +56,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Desktop navigation */}
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <div className="ml-10 flex items-baseline space-x-4">
               {navigation.map((item) => (
                 <Link
@@ -74,7 +75,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="xl:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
@@ -90,7 +91,7 @@ const Header: React.FC = () => {
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="md:hidden">
+          <div className="xl:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
               {navigation.map((item) => (
                 <Link
