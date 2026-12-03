@@ -163,7 +163,7 @@ const BlogPost: React.FC = () => {
       </section>
       <section className="py-8"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div className="max-w-md mx-auto aspect-square overflow-hidden rounded-xl border border-gray-100"><img src={post.image} alt={post.title} className="w-full h-full object-contain" /></div></div></section>
       <section className="py-8 md:py-12"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <article className="bg-white rounded-xl border border-gray-100 p-4 sm:p-8 md:p-10 break-words min-w-0"">
+        <article className="bg-white rounded-xl border border-gray-100 p-4 sm:p-8 md:p-10 break-words min-w-0">
           <div className="prose prose-lg max-w-none">{formatContent(post.content, post.title)}</div>
           <p className="mt-8 text-sm text-gray-600 border-t pt-4">This article is for general information. Loan terms, eligibility, rates and charges vary by lender and may change after publication. Verify current terms before applying.</p>
           <aside className="mt-8 bg-blue-50 rounded-xl p-5"><h2 className="text-xl font-bold text-gray-900 mb-3">Explore relevant loan options</h2><ul className="space-y-2">{links.map(link => <li key={link.to}><Link to={link.to} className="text-blue-700 font-medium hover:underline inline-flex items-center gap-2">{link.label}<ArrowRight className="w-4 h-4" /></Link></li>)}</ul></aside>
