@@ -110,8 +110,8 @@ const MortgageLoan: React.FC = () => {
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Mortgage Loan</span>
               </nav>
-              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight text-green-700 lg:text-white">
-                  Loan Against Property in Mumbai
+              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight text-gray-900 lg:text-white">
+                Loan Against Property in Mumbai
               </h1>
               <p className="text-base md:text-xl mb-5 md:mb-8 text-gray-600 lg:text-green-100 leading-relaxed">
                 Unlock the value of your residential, commercial or eligible industrial property. CreditMax helps business owners and individuals in Mumbai compare mortgage loan options from banks and NBFCs for business expansion, working capital and other permitted needs.
