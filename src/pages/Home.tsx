@@ -99,7 +99,8 @@ const Home: React.FC = () => {
 
           <p className="text-blue-200 text-lg font-bold mb-3">Assess First. Borrow Better.</p>
           <p className="text-base md:text-xl mb-5 md:mb-8 text-blue-100">
-            We help SMEs assess borrowing capacity and find suitable business loans and loans against property. We also assist with home and personal loans.
+            <span className="lg:hidden">Helping SMEs assess borrowing capacity and find suitable business and mortgage loans. We also assist with home and personal loans.</span>
+            <span className="hidden lg:inline">We help SMEs assess borrowing capacity and find suitable business loans and loans against property. We also assist with home and personal loans.</span>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
@@ -121,7 +122,7 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="hidden lg:block relative">
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-8 border border-white/20">
             <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-5">Before You Apply, Understand Your Options.</h2>
             <ul className="space-y-3 md:space-y-4 mb-5 md:mb-6">
@@ -135,6 +136,32 @@ const Home: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  {/* Mobile loan guidance: white section outside the blue hero */}
+  <section className="lg:hidden bg-white py-8 text-gray-900">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <dl className="grid grid-cols-3 gap-2 text-center border-b border-gray-200 pb-6 mb-6">
+        {[
+          ['15+', 'Years of founder experience'],
+          ['30+', 'Banks & NBFCs'],
+          ['2015', 'Established'],
+        ].map(([value, label]) => (
+          <div key={label} className="min-w-0">
+            <dd className="text-2xl font-bold text-blue-900">{value}</dd>
+            <dt className="text-xs text-gray-600 mt-1 leading-snug">{label}</dt>
+          </div>
+        ))}
+      </dl>
+      <h2 className="text-xl font-bold mb-5">Before You Apply, Understand Your Options.</h2>
+      <ul className="space-y-3 mb-6">
+        {['Understand your borrowing capacity', 'Identify suitable lenders for your profile', 'Compare interest, fees and repayment costs', 'Get personalised loan application guidance'].map(item => (
+          <li key={item} className="flex items-start gap-3 text-sm text-gray-700"><CheckCircle className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" /><span>{item}</span></li>
+        ))}
+      </ul>
+      <a href="#loan-readiness" className="flex justify-center items-center gap-2 bg-blue-50 text-blue-900 rounded-lg px-4 py-3 font-semibold hover:bg-blue-100">Explore Loan Readiness <ArrowRight className="w-4 h-4 shrink-0" /></a>
+      <Link to="/about-us" className="inline-block text-blue-700 underline text-sm mt-4">Meet our founder and learn about our approach</Link>
     </div>
   </section>
 
