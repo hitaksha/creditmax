@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Calculator } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 
 type PaymentRow = { month: number; interest: number; payment: number; balance: number };
 const money = (n: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
@@ -26,6 +27,7 @@ const fieldClass = 'w-full min-w-0 rounded-lg border border-gray-300 px-4 py-3 t
 export default function DebtPayoffCalculator() {
   const [values, setValues] = useState({ balance: '', rate: '', emi: '', extra: '', lump: '' });
   const [frequency, setFrequency] = useState('everyYear');
+  const lastCalculation = useRef('');
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState('');
   const [showSchedule, setShowSchedule] = useState(false);
@@ -46,7 +48,15 @@ export default function DebtPayoffCalculator() {
     const original = simulate(b,r,e);
     const optimized = simulate(b,r,e,x,l,frequency);
     setResult({ principal: b, original, optimized });
-    if (!original.paid || !optimized.paid) setError('One or both plans do not repay the loan within 1,000 months. Increase your payment. Savings cannot be compared unless both plans repay the loan.');
+    if (!original.paid || !optimized.paid) {
+      setError('One or both plans do not repay the loan within 1,000 months. Increase your payment. Savings cannot be compared unless both plans repay the loan.');
+      return;
+    }
+    const calculation = JSON.stringify([b, r, e, x, l, l ? frequency : null]);
+    if (calculation !== lastCalculation.current) {
+      lastCalculation.current = calculation;
+      trackEvent('debt_payoff_calculation', { calculator: 'debt_payoff' });
+    }
   }
   const comparable = result && result.original.paid && result.optimized.paid;
   return (
@@ -75,7 +85,7 @@ export default function DebtPayoffCalculator() {
             <p className="text-sm leading-relaxed text-gray-600 bg-indigo-50 rounded-lg p-4">Indicative calculation assuming a constant interest rate, monthly reducing balance and payments at month-end. Prepayment charges and lender restrictions are excluded. Check your lender's terms.</p>
           </div>
         </div>
-        {result && result.optimized.paid && <section className="mt-6 md:mt-10 border border-gray-200 rounded-xl bg-white p-4 md:p-6"><button type="button" aria-expanded={showSchedule} onClick={()=>setShowSchedule(v=>!v)} className="w-full text-left font-bold text-gray-900 flex justify-between gap-2"><span>Optimised Monthly Repayment Schedule</span><span className="text-indigo-700">{showSchedule?'Hide':'Show'}</span></button>{showSchedule && <div className="mt-4 overflow-auto max-h-96"><table className="min-w-[480px] w-full text-sm text-right"><thead className="sticky top-0 bg-gray-100"><tr>{['Month','Payment','Interest','Closing Balance'].map(h=><th key={h} className="p-3">{h}</th>)}</tr></thead><tbody>{result.optimized.rows.map(row=><tr key={row.month} className="border-t"><td className="p-3">{row.month}</td><td className="p-3">{money(row.payment)}</td><td className="p-3">{money(row.interest)}</td><td className="p-3">{money(row.balance)}</td></tr>)}</tbody></table></div>}</section>}
+        {result && result.optimized.paid && <section className="mt-6 md:mt-10 border border-gray-200 rounded-xl bg-white p-4 md:p-6"><button type="button" aria-expanded={showSchedule} onClick={()=>setShowSchedule(v=>!v)} className="w-full text-left font-bold text-gray-900 flex justify-between gap-2"><span>Optimised Monthly Repayment Schedule</span><span className="text-indigo-700">{showSchedule?'Hide':'Show'}</span></button>{showSchedule && <div role="region" aria-label="Optimised monthly repayment schedule" tabIndex={0} className="mt-4 overflow-auto max-h-96"><table className="min-w-[480px] w-full text-sm text-right"><thead className="sticky top-0 bg-gray-100"><tr>{['Month','Payment','Interest','Closing Balance'].map(h=><th key={h} className="p-3">{h}</th>)}</tr></thead><tbody>{result.optimized.rows.map(row=><tr key={row.month} className="border-t"><td className="p-3">{row.month}</td><td className="p-3">{money(row.payment)}</td><td className="p-3">{money(row.interest)}</td><td className="p-3">{money(row.balance)}</td></tr>)}</tbody></table></div>}</section>}
       </div>
     </div>
   );

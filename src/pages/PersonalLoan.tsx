@@ -1,3 +1,4 @@
+import StructuredData from '../components/StructuredData';
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
@@ -117,7 +118,7 @@ const PersonalLoan: React.FC = () => {
         <meta name="twitter:title" content="Personal Loan in Mumbai | CreditMax" />
         <meta name="twitter:description" content="Compare personal loan options with CreditMax." />
       </Helmet>
-      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <StructuredData data={serviceSchema} />
       {/* Hero Section */}
       <section className="bg-white lg:bg-gradient-to-r lg:from-orange-900 lg:to-orange-700 text-gray-900 lg:text-white py-6 md:py-12 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -163,7 +164,7 @@ const PersonalLoan: React.FC = () => {
                   <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Clock className="h-8 w-8 text-orange-600" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900">Personal Loan Calculator</h3>
+                  <h2 className="text-xl font-bold text-gray-900">Personal Loan Calculator</h2>
                 </div>
                 <EMICalculator 
                   defaultPrincipal={500000}
@@ -383,7 +384,7 @@ const PersonalLoan: React.FC = () => {
                     <Clock className="h-6 w-6 text-orange-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Application Assistance</h4>
+                    <h3 className="font-semibold text-gray-900">Application Assistance</h3>
                     <p className="text-gray-600">Support with application preparation and lender coordination</p>
                   </div>
                 </div>
@@ -392,7 +393,7 @@ const PersonalLoan: React.FC = () => {
                     <Shield className="h-6 w-6 text-orange-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">No Collateral</h4>
+                    <h3 className="font-semibold text-gray-900">No Collateral</h3>
                     <p className="text-gray-600">No property collateral required for unsecured personal loans</p>
                   </div>
                 </div>
@@ -401,7 +402,7 @@ const PersonalLoan: React.FC = () => {
                     <Users className="h-6 w-6 text-orange-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Flexible Use</h4>
+                    <h3 className="font-semibold text-gray-900">Flexible Use</h3>
                     <p className="text-gray-600">Use funds for purposes permitted by the lender</p>
                   </div>
                 </div>

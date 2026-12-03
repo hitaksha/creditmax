@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useId, useState } from 'react';
+import { monthlyPayment } from '../lib/loanMath';
+import { useEmiTracking } from '../lib/useEmiTracking';
 
 interface EMICalculatorProps {
   defaultPrincipal?: number;
@@ -12,44 +14,24 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({
   defaultPrincipal = 500000,
   defaultRate = 10,
   defaultTenure = 5,
-  primaryColor = 'blue',
-  accentColor = 'blue'
+  primaryColor = 'blue'
 }) => {
   const [principal, setPrincipal] = useState<number>(defaultPrincipal);
   const [rate, setRate] = useState<number>(defaultRate);
   const [tenure, setTenure] = useState<number>(defaultTenure);
-  const [emi, setEmi] = useState<number>(0);
-  const [totalAmount, setTotalAmount] = useState<number>(0);
-  const [totalInterest, setTotalInterest] = useState<number>(0);
+  const id = useId();
+  const [edited, setEdited] = useState(false);
+  const valid = principal > 0 && rate >= 0 && tenure > 0
+    && [principal, rate, tenure].every(Number.isFinite);
+  const monthly = valid ? monthlyPayment(principal, rate, tenure * 12) : 0;
+  const emi = Number.isFinite(monthly) ? monthly : 0;
+  const totalAmount = emi * tenure * 12;
+  const totalInterest = rate === 0 ? 0 : Math.max(0, totalAmount - principal);
 
-  const calculateEMI = () => {
-    const monthlyRate = rate / 100 / 12;
-    const numberOfPayments = tenure * 12;
-    
-    if (monthlyRate === 0) {
-      const calculatedEMI = principal / numberOfPayments;
-      setEmi(calculatedEMI);
-      setTotalAmount(principal);
-      setTotalInterest(0);
-    } else {
-      const calculatedEMI = 
-        (principal * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
-        (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
-      
-      const calculatedTotalAmount = calculatedEMI * numberOfPayments;
-      const calculatedTotalInterest = calculatedTotalAmount - principal;
-      
-      setEmi(calculatedEMI);
-      setTotalAmount(calculatedTotalAmount);
-      setTotalInterest(calculatedTotalInterest);
-    }
-  };
-
-  useEffect(() => {
-    calculateEMI();
-  }, [principal, rate, tenure]);
+  useEmiTracking('embedded', [principal, rate, tenure], emi > 0, edited);
 
   const formatCurrency = (amount: number) => {
+    if (!emi || !Number.isFinite(amount)) return "—";
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
@@ -103,26 +85,36 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({
   return (
     <div className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor={`${id}-principal`} className="block text-sm font-medium text-gray-700 mb-2">
           Loan Amount (₹)
         </label>
         <input
           type="number"
-          value={principal}
-          onChange={(e) => setPrincipal(Number(e.target.value))}
+          id={`${id}-principal`}
+          min={1}
+          value={Number.isNaN(principal) ? '' : principal}
+          onChange={e => {
+            setPrincipal(e.target.valueAsNumber);
+            setEdited(true);
+          }}
           className={`w-full px-4 py-3 border border-gray-300 rounded-lg ${colors.focus} focus:border-transparent text-gray-900`}
           placeholder="Enter loan amount"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor={`${id}-rate`} className="block text-sm font-medium text-gray-700 mb-2">
           Interest Rate (% per annum)
         </label>
         <input
           type="number"
-          value={rate}
-          onChange={(e) => setRate(Number(e.target.value))}
+          id={`${id}-rate`}
+          min={0}
+          value={Number.isNaN(rate) ? '' : rate}
+          onChange={e => {
+            setRate(e.target.valueAsNumber);
+            setEdited(true);
+          }}
           step="0.1"
           className={`w-full px-4 py-3 border border-gray-300 rounded-lg ${colors.focus} focus:border-transparent text-gray-900`}
           placeholder="Enter interest rate"
@@ -130,20 +122,25 @@ const EMICalculator: React.FC<EMICalculatorProps> = ({
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor={`${id}-tenure`} className="block text-sm font-medium text-gray-700 mb-2">
           Loan Tenure (Years)
         </label>
         <input
           type="number"
-          value={tenure}
-          onChange={(e) => setTenure(Number(e.target.value))}
+          id={`${id}-tenure`}
+          min={0}
+          value={Number.isNaN(tenure) ? '' : tenure}
+          onChange={e => {
+            setTenure(e.target.valueAsNumber);
+            setEdited(true);
+          }}
           className={`w-full px-4 py-3 border border-gray-300 rounded-lg ${colors.focus} focus:border-transparent text-gray-900`}
           placeholder="Enter loan tenure"
         />
       </div>
 
       <div className={`${colors.bg} rounded-lg p-4 ${colors.border}`}>
-        <h4 className="font-semibold text-gray-900 mb-3">EMI Calculation</h4>
+        <h3 className="font-semibold text-gray-900 mb-3">EMI Calculation</h3>
         <div className="space-y-2">
           <div className="flex justify-between">
             <span className="text-gray-600">Monthly EMI:</span>

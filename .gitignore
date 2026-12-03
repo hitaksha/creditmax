@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Browser and Lighthouse reports
+/test-results/
+/playwright-report/
+/lighthouse-results/

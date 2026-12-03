@@ -1,3 +1,4 @@
+import StructuredData from '../components/StructuredData';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
@@ -28,6 +29,15 @@ const Blog: React.FC = () => {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
       </Helmet>
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        '@id': url + '#breadcrumb',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://creditmax.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
+        ],
+      }} />
 
       <section className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-9 md:pt-8 md:pb-14">

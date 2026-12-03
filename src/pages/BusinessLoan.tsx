@@ -1,3 +1,4 @@
+import StructuredData from '../components/StructuredData';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { TrendingUp, CheckCircle, Clock, Shield, ArrowRight } from 'lucide-react';
@@ -59,8 +60,7 @@ const BusinessLoan: React.FC = () => {
         <meta property="og:title" content="Unsecured Business Loan in Mumbai | CreditMax" />
       </Helmet>
 
-      <script type="application/ld+json">
-        {JSON.stringify({
+      <StructuredData data={{
           '@context': 'https://schema.org',
           '@graph': [
             {
@@ -82,8 +82,7 @@ const BusinessLoan: React.FC = () => {
               ],
             },
           ],
-        })}
-      </script>
+        }} />
 
       {/* Hero Section */}
       <section className="bg-white lg:bg-gradient-to-r lg:from-blue-900 lg:to-blue-700 text-gray-900 lg:text-white py-6 md:py-12 lg:py-20">
@@ -122,7 +121,7 @@ const BusinessLoan: React.FC = () => {
                   <div className="text-xs sm:text-sm">Repayment Tenure</div>
                 </div>
               </div>
-              <p className="text-xs sm:text-sm text-blue-100 mb-5 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-700 lg:text-blue-100 mb-5 leading-relaxed">
                 *Preferential annual rates from 12.5% may be available from select banks for eligible unsecured term loans above ₹50 lakh from an individual bank. Not available to every borrower. Other rates and charges depend on lender policy, credit assessment and negotiation. The calculator uses an illustrative rate of 15%. Approval is at the lender's discretion.
               </p>
 
@@ -133,7 +132,7 @@ const BusinessLoan: React.FC = () => {
                   <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                     <TrendingUp className="h-8 w-8 text-blue-600" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900">Business Loan Calculator</h3>
+                  <h2 className="text-xl font-bold text-gray-900">Business Loan Calculator</h2>
                 </div>
                 <EMICalculator 
                   defaultPrincipal={1000000}
@@ -327,7 +326,7 @@ const BusinessLoan: React.FC = () => {
                     <Clock className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Processing Assistance</h4>
+                    <h3 className="font-semibold text-gray-900">Processing Assistance</h3>
                     <p className="text-gray-600">Application coordination and lender follow-ups</p>
                   </div>
                 </div>
@@ -336,7 +335,7 @@ const BusinessLoan: React.FC = () => {
                     <Shield className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">No Property Collateral</h4>
+                    <h3 className="font-semibold text-gray-900">No Property Collateral</h3>
                     <p className="text-gray-600">Explore unsecured loans subject to lender documentation requirements</p>
                   </div>
                 </div>
@@ -345,7 +344,7 @@ const BusinessLoan: React.FC = () => {
                     <TrendingUp className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Competitive Rates</h4>
+                    <h3 className="font-semibold text-gray-900">Competitive Rates</h3>
                     <p className="text-gray-600">Compare indicative rates and applicable lender charges</p>
                   </div>
                 </div>

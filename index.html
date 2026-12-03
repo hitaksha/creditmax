@@ -5,14 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO -->
-    <title>CreditMax | Business & Mortgage Loan Consultant in Mumbai</title>
-
-    <meta name="description" content="CreditMax is a Mumbai-based loan consultancy helping SMEs, business owners and individuals compare business loans, mortgage loans, home loans and personal loans through banks and NBFCs." />
-
-    <meta name="author" content="CreditMax Loan Solution" />
-    <meta name="robots" content="index, follow" />
-
+    <!-- Route metadata -->
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
@@ -68,34 +61,27 @@
     }
     </script>
 
-    <!-- Favicon -->
-   <!-- CreditMax Favicon -->
-   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
 
-    <!-- Google Fonts -->
-    
     <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5HPJ4BDQBC"></script>
-
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'G-5HPJ4BDQBC');
+      if (location.hostname === 'creditmax.in') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-5HPJ4BDQBC';
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-5HPJ4BDQBC', {
+          page_location: location.origin + location.pathname,
+          page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+        });
+        document.head.append(tag);
+      }
     </script>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="CreditMax" />
-    <meta property="og:title" content="CreditMax | Loan Consultant in Mumbai" />
-    <meta property="og:description" content="Business, mortgage, home and personal loan consultancy for SMEs and individuals in India." />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="CreditMax | Loan Consultant in Mumbai" />
-    <meta name="twitter:description" content="Helping Indian businesses and individuals find suitable loan solutions." />
-
   </head>
 
   <body>
