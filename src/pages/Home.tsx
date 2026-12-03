@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Calculator, Users, Clock, Shield, TrendingUp } from 'lucide-react';
+import { ArrowRight, CheckCircle, Calculator, Users, Clock, Shield, TrendingUp, Wallet, ClipboardCheck, Landmark, Route } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 
 const Home: React.FC = () => {
@@ -87,33 +87,33 @@ const Home: React.FC = () => {
 
   {/* Hero Section */}
   <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
         <div>
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
+          <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-4 md:mb-6">
             Business & Mortgage
             <span className="text-blue-300"> Loan Consultants</span>
             <br />
             in Mumbai
           </h1>
 
-          <p className="text-blue-200 text-lg font-semibold mb-3">Assess First. Borrow Better.</p>
-          <p className="text-xl mb-8 text-blue-100">
-            We help SMEs understand their borrowing capacity and identify suitable business loans and loans against property. We also assist individuals with home and personal loans.
+          <p className="text-blue-200 text-lg font-bold mb-3">Assess First. Borrow Better.</p>
+          <p className="text-base md:text-xl mb-5 md:mb-8 text-blue-100">
+            We help SMEs assess borrowing capacity and find suitable business loans and loans against property. We also assist with home and personal loans.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
             <Link
               to="/contact"
-              className="bg-white text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center"
+              className="bg-white text-blue-900 px-4 sm:px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center"
             >
-              Discuss Your Loan Requirement
+              Discuss Your Loan
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
 
             <Link
               to="/emi-calculator"
-              className="border border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors flex items-center justify-center"
+              className="border border-white text-white px-4 sm:px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors flex items-center justify-center"
             >
               Calculate EMI
               <Calculator className="ml-2 h-5 w-5" />
@@ -122,9 +122,9 @@ const Home: React.FC = () => {
         </div>
 
         <div className="relative">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-            <h2 className="text-2xl font-bold mb-5">Before You Apply, Understand Your Options.</h2>
-            <ul className="space-y-4 mb-6">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 md:p-8 border border-white/20">
+            <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-5">Before You Apply, Understand Your Options.</h2>
+            <ul className="space-y-3 md:space-y-4 mb-5 md:mb-6">
               {['Understand your borrowing capacity', 'Identify suitable lenders for your profile', 'Compare interest, fees and repayment costs', 'Get personalised loan application guidance'].map(item => (
                 <li key={item} className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-blue-300 shrink-0 mt-0.5" /><span>{item}</span></li>
               ))}
@@ -138,70 +138,70 @@ const Home: React.FC = () => {
     </div>
   </section>
 
-      <section id="loan-readiness" className="py-16 bg-white scroll-mt-32">
+      <section id="loan-readiness" className="py-10 md:py-16 bg-white scroll-mt-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Business Loan Readiness Assessment</h2>
-            <p className="text-lg text-gray-600">Planning expansion, funding a purchase order or managing existing business loans? Start with a discussion about your financial profile before applying.</p>
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">Business Loan Readiness Assessment</h2>
+            <p className="text-base md:text-lg text-gray-600">Planning expansion, funding a purchase order or managing existing business loans? Start with a discussion about your financial profile before applying.</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              ['Financial profile', 'Review turnover, profitability and banking conduct.'],
-              ['Existing debt', 'Understand existing EMIs and repayment capacity.'],
-              ['Documentation readiness', 'Identify potential gaps in financial records and application documents.'],
-              ['Lender suitability', 'Explore lenders whose criteria may suit your business profile.'],
-              ['Borrowing costs', 'Compare indicative rates, fees and repayment terms.'],
-              ['Next steps', 'Discuss practical options based on your funding purpose and eligibility.'],
-            ].map(([title, description]) => <div key={title} className="border border-gray-200 rounded-xl p-6 bg-gray-50"><CheckCircle className="w-6 h-6 text-blue-600 mb-3" /><h3 className="font-bold text-lg text-gray-900 mb-2">{title}</h3><p className="text-gray-600">{description}</p></div>)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
+            {([
+              [TrendingUp, 'Financial profile', 'Review turnover, profitability and banking conduct.'],
+              [Wallet, 'Existing debt', 'Understand existing EMIs and repayment capacity.'],
+              [ClipboardCheck, 'Documentation readiness', 'Identify potential gaps in financial records and application documents.'],
+              [Landmark, 'Lender suitability', 'Explore lenders whose criteria may suit your business profile.'],
+              [Calculator, 'Borrowing costs', 'Compare indicative rates, fees and repayment terms.'],
+              [Route, 'Next steps', 'Discuss practical options based on your funding purpose and eligibility.'],
+            ] as const).map(([Icon, title, description]) => <div key={title} className="border border-gray-200 rounded-xl p-4 md:p-6 bg-gray-50"><Icon className="w-6 h-6 text-blue-600 mb-2 md:mb-3" /><h3 className="font-bold text-base md:text-lg text-gray-900 mb-1 md:mb-2">{title}</h3><p className="text-sm md:text-base text-gray-600">{description}</p></div>)}
           </div>
-          <div className="text-center mt-8"><a href="#loan-enquiry" className="inline-flex items-center gap-2 rounded-lg bg-blue-700 text-white px-6 py-3 font-semibold hover:bg-blue-800">Request a Business Loan Assessment <ArrowRight className="w-5 h-5" /></a><p className="text-sm text-gray-600 mt-4">An initial advisory assessment is not a loan approval or a guaranteed offer. Final eligibility and terms are determined by the lender.</p><Link to="/blog/business-loan-eligibility-based-on-turnover" className="inline-block text-blue-700 underline mt-3">Read our guide to turnover-based business loan eligibility</Link></div>
+          <div className="text-center mt-8"><a href="#loan-enquiry" className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-lg bg-blue-700 text-white px-4 sm:px-6 py-3 font-semibold hover:bg-blue-800">Request a Business Loan Assessment <ArrowRight className="w-5 h-5" /></a><p className="text-sm text-gray-600 mt-4">An initial advisory assessment is not a loan approval or a guaranteed offer. Final eligibility and terms are determined by the lender.</p><Link to="/blog/business-loan-eligibility-based-on-turnover" className="inline-block text-blue-700 underline mt-3">Read our guide to turnover-based business loan eligibility</Link></div>
         </div>
       </section>
 
       {/* Products Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-10 md:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-8 md:mb-16">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
               Our Loan Products
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">
               Choose from our wide range of loan products designed to meet your specific needs
             </p>
           </div>
 
-         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8">
   {products.map((product, index) => (
     <div
       key={index}
-      className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow duration-300 border border-gray-100"
+      className="bg-white rounded-xl shadow-lg p-4 md:p-8 hover:shadow-xl transition-shadow duration-300 border border-gray-100"
     >
-      <div className={`${product.color} w-16 h-16 rounded-lg flex items-center justify-center mb-6`}>
-        <product.icon className="h-8 w-8 text-white" />
+      <div className={`${product.color} w-12 h-12 md:w-16 md:h-16 rounded-lg flex items-center justify-center mb-3 md:mb-6`}>
+        <product.icon className="h-6 w-6 md:h-8 md:w-8 text-white" />
       </div>
 
-      <h3 className="text-xl font-bold text-gray-900 mb-2">
+      <h3 className="text-base md:text-xl font-bold text-gray-900 mb-2">
         {product.title}
       </h3>
 
-      <p className="text-gray-600 mb-4">
+      <p className="text-sm md:text-base text-gray-600 mb-3 md:mb-4">
         {product.tagline}
       </p>
 
-      <div className="text-3xl font-bold text-blue-600 mb-4">
+      <div className="text-xl md:text-3xl font-bold text-blue-600 mb-3 md:mb-4">
         Starting from {product.rate}*
       </div>
 
-      <p className="text-sm text-gray-500 mb-6">
+      <p className="text-xs md:text-sm text-gray-500 mb-4 md:mb-6">
         {product.description}
       </p>
 
       <Link
         to={product.href}
-        className="inline-flex items-center text-blue-600 hover:text-blue-800 font-semibold"
+        className="inline-flex items-center text-sm md:text-base text-blue-600 hover:text-blue-800 font-semibold"
       >
         Explore {product.title}
-        <ArrowRight className="ml-2 h-4 w-4" />
+        <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
       </Link>
     </div>
   ))}
@@ -217,25 +217,25 @@ const Home: React.FC = () => {
 </section>
 
 {/* Features Section */}
-      <section className="py-20">
+      <section className="py-10 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-8 md:mb-16">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
               Why Choose CreditMax?
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">
               We focus on your funding purpose, repayment capacity and lender suitability before proceeding with an application.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8">
             {features.map((feature, index) => (
               <div key={index} className="text-center">
-                <div className="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <feature.icon className="h-10 w-10 text-blue-600" />
+                <div className="bg-blue-100 w-14 h-14 md:w-20 md:h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <feature.icon className="h-7 w-7 md:h-10 md:w-10 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{feature.title}</h3>
-                <p className="text-gray-600">{feature.description}</p>
+                <h3 className="text-base md:text-xl font-semibold text-gray-900 mb-2 md:mb-4">{feature.title}</h3>
+                <p className="text-sm md:text-base text-gray-600">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -243,14 +243,14 @@ const Home: React.FC = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section id="loan-enquiry" className="py-20 bg-gray-50 scroll-mt-32">
+      <section id="loan-enquiry" className="py-10 md:py-20 bg-gray-50 scroll-mt-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-6">
                 Discuss Your Financing Requirement
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-base md:text-xl text-gray-600 mb-8">
                 Share your loan requirements, and we will help you identify suitable financing options based on your financial profile and lender eligibility criteria.
               </p>
               <div className="space-y-4">
@@ -272,7 +272,7 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="bg-white rounded-xl shadow-lg p-8">
+            <div className="bg-white rounded-xl shadow-lg p-4 md:p-8">
               <ContactForm />
             </div>
           </div>
