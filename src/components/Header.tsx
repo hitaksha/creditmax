@@ -19,7 +19,23 @@ const navigation = [
   { name: 'About Us', href: '/about-us' },
   { name: 'Blog', href: '/blog' },
 ];
+const trackContactClick = (eventName: 'phone_click' | 'email_click') => {
+  try {
+    const gtag = (window as Window & {
+      gtag?: (...args: unknown[]) => void;
+    }).gtag;
 
+    if (typeof gtag === 'function') {
+      gtag('event', eventName, {
+        event_category: 'engagement',
+        event_label: 'Header',
+        contact_location: 'header'
+      });
+    }
+  } catch {
+    // Analytics failure must not prevent contact.
+  }
+};
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoansOpen, setIsLoansOpen] = useState(false);
@@ -79,6 +95,7 @@ const Header: React.FC = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs sm:text-sm">
             <a
               href="tel:+919987593277"
+              onClick={() => trackContactClick('phone_click')}
               className="flex items-center gap-2 hover:underline"
             >
               <Phone className="h-4 w-4" />
@@ -87,6 +104,7 @@ const Header: React.FC = () => {
 
             <a
               href="mailto:info@creditmax.in"
+              onClick={() => trackContactClick('email_click')}
               className="flex items-center gap-2 hover:underline"
             >
               <Mail className="h-4 w-4" />
