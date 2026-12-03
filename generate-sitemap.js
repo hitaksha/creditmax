@@ -6,6 +6,7 @@ const SITE = 'https://creditmax.in';
 
 const staticPages = [
   '/',
+  '/about-us',
   '/business-loan',
   '/mortgage-loan',
   '/home-loan',
@@ -16,7 +17,6 @@ const staticPages = [
   '/contact',
   '/partner-program'
 ];
-
 try {
   const source = readFileSync(
     join(__dirname, 'src', 'data', 'blogPosts.ts'),
