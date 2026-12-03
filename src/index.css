@@ -1,3 +1,68 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Prevent unwanted horizontal scrolling */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* WhatsApp widget - remove distracting pulse */
+.floating-whatsapp-button::after {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* Mobile optimisation */
+@media (max-width: 767px) {
+
+  /* Smaller WhatsApp floating button */
+  .floating-whatsapp-button {
+    width: 44px !important;
+    height: 44px !important;
+    right: 14px !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .floating-whatsapp-button svg {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .floating-whatsapp-button::after {
+    display: none !important;
+  }
+
+  /* Responsive WhatsApp chat window */
+  .floating-whatsapp-chatbox {
+    width: calc(100% - 28px) !important;
+    max-width: 360px !important;
+    right: 14px !important;
+    left: auto !important;
+    bottom: 76px !important;
+  }
+
+  /* Prevent automatic input zoom on iPhones */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Improve readability of long content */
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
