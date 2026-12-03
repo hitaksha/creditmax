@@ -118,7 +118,7 @@ const HomeLoan: React.FC = () => {
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Home Loan</span>
               </nav>
-              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight text-black lg:text-white">
+              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight text-[#197278] lg:text-white">
                 Home Loan Consultant in Mumbai
               </h1>
               <p className="text-base md:text-xl mb-5 md:mb-8 text-gray-600 lg:text-[#E0F4F3] leading-relaxed">
