@@ -35,6 +35,7 @@ const formatContent = (content: string, title: string) => {
   const lines = content.split(/\r?\n/);
   const output: React.ReactNode[] = [];
   let i = 0;
+  let tableNumber = 0;
   const cells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
   const separator = (line: string) => cells(line).every(c => /^:?-{3,}:?$/.test(c));
   while (i < lines.length) {
@@ -46,7 +47,8 @@ const formatContent = (content: string, title: string) => {
       const rows: string[][] = [];
       i += 2;
       while (i < lines.length && lines[i].includes('|') && lines[i].trim()) { rows.push(cells(lines[i])); i++; }
-      output.push(<div key={key} role="region" aria-label="Article table" tabIndex={0} className="overflow-x-auto mb-6"><table className="w-full border-collapse text-sm sm:text-base"><thead className="bg-blue-50"><tr>{headers.map((c,j) => <th key={j} scope="col" className="border border-gray-300 px-3 py-2 text-left">{inline(c)}</th>)}</tr></thead><tbody>{rows.map((row,j) => <tr key={j}>{headers.map((_,k) => <td key={k} className="border border-gray-300 px-3 py-2">{inline(row[k] || '')}</td>)}</tr>)}</tbody></table></div>);
+      tableNumber++;
+      output.push(<div key={key} role="region" aria-label={`Article table ${tableNumber}`} tabIndex={0} className="overflow-x-auto mb-6"><table className="w-full border-collapse text-sm sm:text-base"><thead className="bg-blue-50"><tr>{headers.map((c,j) => <th key={j} scope="col" className="border border-gray-300 px-3 py-2 text-left">{inline(c)}</th>)}</tr></thead><tbody>{rows.map((row,j) => <tr key={j}>{headers.map((_,k) => <td key={k} className="border border-gray-300 px-3 py-2">{inline(row[k] || '')}</td>)}</tr>)}</tbody></table></div>);
       continue;
     }
     if (/^[-*]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
