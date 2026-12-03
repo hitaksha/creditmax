@@ -1,0 +1,39 @@
+# CreditMax Loan Solution
+
+> CreditMax is a Mumbai-based loan consultancy established in 2015, helping businesses and individuals compare suitable financing options from banks and NBFCs.
+
+CreditMax assists with loan eligibility assessment, lender selection, documentation, application processing and interest rate negotiation.
+
+Our philosophy is: Assess First. Borrow Better.
+
+CreditMax is a loan consultancy, not a direct lender. Loan approval, interest rates, fees and disbursement are subject to individual lender policies and borrower eligibility.
+
+## Main Pages
+
+- [Homepage](https://creditmax.in/): Overview of CreditMax loan consultancy services.
+- [About Us](https://creditmax.in/about-us): Company background and advisory approach.
+- [Contact Us](https://creditmax.in/contact): Loan enquiries and assistance.
+
+## Loan Services
+
+- [Business Loans](https://creditmax.in/business-loan): Unsecured business loans for eligible SMEs.
+- [Loan Against Property](https://creditmax.in/mortgage-loan): Financing against eligible residential, commercial and industrial properties.
+- [Home Loans](https://creditmax.in/home-loan): Home purchase and balance transfer assistance.
+- [Personal Loans](https://creditmax.in/personal-loan): Unsecured financing for eligible individuals.
+
+## Financial Tools
+
+- [EMI Calculator](https://creditmax.in/emi-calculator): Estimate monthly repayments, interest and loan costs.
+- [Debt Payoff Calculator](https://creditmax.in/debt-payoff): Estimate repayment tenure and potential interest savings.
+
+## Financial Education
+
+- [CreditMax Blog](https://creditmax.in/blog): Articles about loan eligibility, documentation, credit scores and financial planning.
+
+## Referral Partnerships
+
+- [CreditMax Circle](https://creditmax.in/partner-program): Loan referral partnership opportunities for professionals and businesses.
+
+## Optional
+
+- [Sitemap](https://creditmax.in/sitemap.xml): Website page directory.
