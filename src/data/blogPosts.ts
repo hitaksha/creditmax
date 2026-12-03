@@ -21,7 +21,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loan-eligibility-based-on-turnover.webp",
+    image: "/business-loan-eligibility-based-on-turnover.webp",
     slug: "business-loan-eligibility-based-on-turnover"
   },
   {
@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loan-for-project-execution.webp",
+    image: "/business-loan-for-project-execution.webp",
     slug: "business-loan-for-project-execution"
   },
   {
@@ -45,7 +45,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loans-for-manufacturing-companies.webp",
+    image: "/business-loans-for-manufacturing-companies.webp",
     slug: "business-loans-for-manufacturing-companies"
   },
   {
@@ -57,7 +57,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loan-rejection-reasons.webp",
+    image: "/business-loan-rejection-reasons.webp",
     slug: "business-loan-rejection-reasons"
   },
   {
@@ -69,7 +69,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Property Loans",
-    image: "/images/blog/loan-against-commercial-industrial-property-mumbai.webp",
+    image: "/loan-against-commercial-industrial-property-mumbai.webp",
     slug: "loan-against-commercial-industrial-property-mumbai"
   },
   {
@@ -81,7 +81,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loan-for-private-limited-company.webp",
+    image: "/business-loan-for-private-limited-company.webp",
     slug: "business-loan-for-private-limited-company"
   },
   {
@@ -93,7 +93,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loan-balance-transfer-debt-consolidation.webp",
+    image: "/business-loan-balance-transfer-debt-consolidation.webp",
     slug: "business-loan-balance-transfer-debt-consolidation"
   },
   {
@@ -105,7 +105,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loan-with-existing-emis.webp",
+    image: "/business-loan-with-existing-emis.webp",
     slug: "business-loan-with-existing-emis"
   },
   {
@@ -117,7 +117,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/business-loan-consultant-mumbai.webp",
+    image: "/business-loan-consultant-mumbai.webp",
     slug: "business-loan-consultant-mumbai"
   },
   {
@@ -129,7 +129,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Personal Loans",
-    image: "/images/blog/personal-loan-balance-transfer.webp",
+    image: "/personal-loan-balance-transfer.webp",
     slug: "personal-loan-balance-transfer"
   },
   {
@@ -141,7 +141,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 2, 2026",
     readTime: "4 min read",
     category: "Business Loans",
-    image: "/images/blog/negotiate-lower-business-loan-interest-rate.webp",
+    image: "/negotiate-lower-business-loan-interest-rate.webp",
     slug: "negotiate-lower-business-loan-interest-rate"
   },
   {
@@ -307,7 +307,7 @@ CreditMax is a loan consultancy, not a direct lender. All eligibility criteria, 
     date: 'December 2, 2026',
     readTime: '7 min read',
     category: 'Business Loans',
-    image: '/images/blog/1-crore-business-loan-without-collateral.webp',
+    image: '/1-crore-business-loan-without-collateral.webp',
     slug: '1-crore-business-loan-without-collateral'
   },
   {
@@ -364,7 +364,7 @@ CreditMax assists borrowers in Mumbai with understanding lender requirements and
     date: 'March 15, 2024',
     readTime: '3 min read',
     category: 'Credit Score',
-    image: '/images/blog/improve-credit-score-loan-approval.webp',
+    image: '/improve-credit-score-loan-approval.webp',
     slug: 'improve-credit-score-loan-approval'
   },
   {
@@ -419,7 +419,7 @@ CreditMax helps Mumbai borrowers compare suitable bank and NBFC loan options. Th
     date: 'March 12, 2024',
     readTime: '3 min read',
     category: 'Loan Comparison',
-    image: '/images/blog/home-loan-vs-personal-loan.webp',
+    image: '/home-loan-vs-personal-loan.webp',
     slug: 'home-loan-vs-personal-loan'
   },
   {
@@ -474,7 +474,7 @@ CreditMax can assist with comparing lender offers. No future interest rate or sa
     date: 'March 10, 2024',
     readTime: '3 min read',
     category: 'Interest Rates',
-    image: '/images/blog/fixed-vs-floating-interest-rates.webp',
+    image: '/fixed-vs-floating-interest-rates.webp',
     slug: 'fixed-vs-floating-interest-rates'
   },
   {
@@ -541,7 +541,7 @@ CreditMax helps SMEs in Mumbai identify suitable lenders and prepare their appli
     date: 'March 8, 2024',
     readTime: '3 min read',
     category: 'Business Loans',
-    image: '/images/blog/business-loan-documentation-checklist.webp',
+    image: '/business-loan-documentation-checklist.webp',
     slug: 'business-loan-documentation-checklist'
   },
   {
@@ -598,7 +598,7 @@ Calculator results are estimates, not loan eligibility assessments or sanction o
     date: 'March 5, 2024',
     readTime: '3 min read',
     category: 'Financial Planning',
-    image: '/images/blog/emi-calculator-loan-repayment-planning.webp',
+    image: '/emi-calculator-loan-repayment-planning.webp',
     slug: 'emi-calculator-loan-repayment-planning'
   },
   {
@@ -667,7 +667,7 @@ CreditMax assists Mumbai borrowers with comparing eligible property-backed loan 
     date: 'March 3, 2024',
     readTime: '4 min read',
     category: 'Property Loans',
-    image: '/images/blog/loan-against-property-complete-guide.webp',
+    image: '/loan-against-property-complete-guide.webp',
     slug: 'loan-against-property-complete-guide'
   }
 ];
