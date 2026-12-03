@@ -28,7 +28,7 @@ const Home: React.FC = () => {
       title: 'Home Loan',
       rate: '7.5%',
       tagline: 'Turn your dream home into reality',
-      description: 'Affordable home loans with quick approval process',
+      description: 'Home loan guidance with lender assessment and application support',
       href: '/home-loan',
       icon: Users,
       color: 'bg-purple-600',
@@ -75,7 +75,7 @@ const Home: React.FC = () => {
     </title>
     <meta
       name="description"
-      content="CreditMax helps SMEs, business owners and individuals in Mumbai find unsecured business loans, loans against property, home loans and personal loans through banks and NBFCs."
+      content="CreditMax helps SMEs in Mumbai assess business loan readiness, compare unsecured business loans and loans against property, and explore home and personal loan options."
     />
     <link rel="canonical" href="https://creditmax.in/" />
     <meta property="og:url" content="https://creditmax.in/" />
@@ -97,10 +97,9 @@ const Home: React.FC = () => {
             in Mumbai
           </h1>
 
+          <p className="text-blue-200 text-lg font-semibold mb-3">Assess First. Borrow Better.</p>
           <p className="text-xl mb-8 text-blue-100">
-            Helping SMEs, business owners and individuals find suitable
-            business loans, loans against property, home loans and
-            personal loans through banks and NBFCs in India.
+            We help SMEs understand their borrowing capacity and identify suitable business loans and loans against property. We also assist individuals with home and personal loans.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -124,52 +123,40 @@ const Home: React.FC = () => {
 
         <div className="relative">
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-            <h3 className="text-2xl font-bold mb-4">
-              Why CreditMax?
-            </h3>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-300">
-                  10+ Years
-                </div>
-                <div className="text-sm">
-                  Industry Experience
-                </div>
-              </div>
-
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-300">
-                  50+
-                </div>
-                <div className="text-sm">
-                  Banks & NBFC Network
-                </div>
-              </div>
-
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-300">
-                  End-to-End
-                </div>
-                <div className="text-sm">
-                  Loan Assistance
-                </div>
-              </div>
-
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-300">
-                  Multiple
-                </div>
-                <div className="text-sm">
-                  Lender Options
-                </div>
-              </div>
-            </div>
+            <h2 className="text-2xl font-bold mb-5">Before You Apply, Understand Your Options.</h2>
+            <ul className="space-y-4 mb-6">
+              {['Understand your borrowing capacity', 'Identify suitable lenders for your profile', 'Compare interest, fees and repayment costs', 'Get personalised loan application guidance'].map(item => (
+                <li key={item} className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-blue-300 shrink-0 mt-0.5" /><span>{item}</span></li>
+              ))}
+            </ul>
+            <a href="#loan-readiness" className="inline-flex bg-white text-blue-900 rounded-lg px-5 py-3 font-semibold hover:bg-blue-50 items-center gap-2">Explore Loan Readiness <ArrowRight className="w-4 h-4" /></a>
+            <p className="text-sm text-blue-100 mt-5">Established in 2015 · 15+ years of founder experience · 30+ banks and NBFCs</p>
+            <Link to="/about-us" className="inline-block text-blue-100 underline text-sm mt-3">Meet our founder and learn about our approach</Link>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+      <section id="loan-readiness" className="py-16 bg-white scroll-mt-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Business Loan Readiness Assessment</h2>
+            <p className="text-lg text-gray-600">Planning expansion, funding a purchase order or managing existing business loans? Start with a discussion about your financial profile before applying.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              ['Financial profile', 'Review turnover, profitability and banking conduct.'],
+              ['Existing debt', 'Understand existing EMIs and repayment capacity.'],
+              ['Documentation readiness', 'Identify potential gaps in financial records and application documents.'],
+              ['Lender suitability', 'Explore lenders whose criteria may suit your business profile.'],
+              ['Borrowing costs', 'Compare indicative rates, fees and repayment terms.'],
+              ['Next steps', 'Discuss practical options based on your funding purpose and eligibility.'],
+            ].map(([title, description]) => <div key={title} className="border border-gray-200 rounded-xl p-6 bg-gray-50"><CheckCircle className="w-6 h-6 text-blue-600 mb-3" /><h3 className="font-bold text-lg text-gray-900 mb-2">{title}</h3><p className="text-gray-600">{description}</p></div>)}
+          </div>
+          <div className="text-center mt-8"><a href="#loan-enquiry" className="inline-flex items-center gap-2 rounded-lg bg-blue-700 text-white px-6 py-3 font-semibold hover:bg-blue-800">Request a Business Loan Assessment <ArrowRight className="w-5 h-5" /></a><p className="text-sm text-gray-600 mt-4">An initial advisory assessment is not a loan approval or a guaranteed offer. Final eligibility and terms are determined by the lender.</p><Link to="/blog/business-loan-eligibility-based-on-turnover" className="inline-block text-blue-700 underline mt-3">Read our guide to turnover-based business loan eligibility</Link></div>
+        </div>
+      </section>
 
       {/* Products Section */}
       <section className="py-20 bg-gray-50">
@@ -237,7 +224,7 @@ const Home: React.FC = () => {
               Why Choose CreditMax?
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              We offer the best loan experience with transparent processes and competitive rates
+              We focus on your funding purpose, repayment capacity and lender suitability before proceeding with an application.
             </p>
           </div>
 
@@ -256,12 +243,12 @@ const Home: React.FC = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section className="py-20 bg-gray-50">
+      <section id="loan-enquiry" className="py-20 bg-gray-50 scroll-mt-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Ready to Get Started?
+                Discuss Your Financing Requirement
               </h2>
               <p className="text-xl text-gray-600 mb-8">
                 Share your loan requirements, and we will help you identify suitable financing options based on your financial profile and lender eligibility criteria.
