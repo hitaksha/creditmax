@@ -153,7 +153,7 @@ const BlogPost: React.FC = () => {
           </div>
         </div>
       </section>
-      <section className="py-8"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div className="aspect-video overflow-hidden rounded-xl shadow-lg"><img src={post.image} alt={post.title} className="w-full h-full object-cover" /></div></div></section>
+      <section className="py-8"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div className="max-w-md mx-auto aspect-square overflow-hidden rounded-xl border border-gray-100"><img src={post.image} alt={post.title} className="w-full h-full object-contain" /></div></div></section>
       <section className="py-8 md:py-12"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <article className="bg-white rounded-xl shadow-lg p-5 sm:p-8 md:p-12 break-words">
           <div className="prose prose-lg max-w-none">{formatContent(post.content, post.title)}</div>
