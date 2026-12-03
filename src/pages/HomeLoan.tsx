@@ -109,41 +109,49 @@ const HomeLoan: React.FC = () => {
       </Helmet>
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-[#11999E] to-[#197278] text-white py-20">
+      <section className="bg-white lg:bg-gradient-to-r lg:from-[#11999E] lg:to-[#197278] text-gray-900 lg:text-white py-6 md:py-12 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
             <div>
-              <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-white mb-6">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-xs sm:text-sm text-gray-600 lg:text-[#E0F4F3] mb-5">
                 <Link to="/" className="hover:underline">Home</Link>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Home Loan</span>
               </nav>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight text-blue-900 lg:text-white">
                 Home Loan Consultant in Mumbai
               </h1>
-              <p className="text-xl mb-8 text-[#cffafa]">
+              <p className="text-base md:text-xl mb-5 md:mb-8 text-gray-600 lg:text-[#E0F4F3] leading-relaxed">
                 Buying a new or resale home in Mumbai, Thane or Navi Mumbai? CreditMax helps salaried and self-employed borrowers compare home loan options from banks and NBFCs, from application to disbursement.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  {/* White color for stat */}
-                  <div className="text-2xl font-bold text-white">7.5%*</div>
-                  <div className="text-sm text-white">Starting Rate</div>
+              <p className="font-semibold text-[#197278] lg:text-[#E0F4F3] mb-4">Assess First. Borrow Better.</p>
+              <div className="flex flex-col sm:flex-row gap-3 mb-6">
+                <a href="#home-loan-enquiry" className="inline-flex items-center justify-center bg-[#197278] text-white lg:bg-white lg:text-teal-900 px-4 py-3 rounded-lg font-semibold hover:bg-teal-900 lg:hover:bg-teal-50">
+                  Discuss Your Home Loan <ArrowRight className="ml-2 h-5 w-5 shrink-0" />
+                </a>
+                <a href="#home-loan-calculator" className="inline-flex items-center justify-center border border-[#197278] text-[#197278] lg:border-white lg:text-white px-4 py-3 rounded-lg font-semibold hover:bg-teal-50 lg:hover:bg-white/10">Calculate EMI</a>
+              </div>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-5 md:mb-8">
+                <div className="bg-teal-50 lg:bg-white/20 rounded-lg p-2 sm:p-4 text-center min-w-0">
+                  <div className="text-sm sm:text-xl font-bold break-words">7.5%*</div>
+                  <div className="text-xs sm:text-sm">Starting Rate</div>
                 </div>
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold text-white">Need-based</div>
-                  <div className="text-sm text-white">Loan Amount</div>
+                <div className="bg-teal-50 lg:bg-white/20 rounded-lg p-2 sm:p-4 text-center min-w-0">
+                  <div className="text-sm sm:text-xl font-bold break-words">Need-based</div>
+                  <div className="text-xs sm:text-sm">Loan Amount</div>
                 </div>
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold text-white">30 Years</div>
-                  <div className="text-sm text-white">Indicative Max Tenure</div>
+                <div className="bg-teal-50 lg:bg-white/20 rounded-lg p-2 sm:p-4 text-center min-w-0">
+                  <div className="text-sm sm:text-xl font-bold break-words">30 Years</div>
+                  <div className="text-xs sm:text-sm">Indicative Max Tenure</div>
                 </div>
               </div>
-              <p className="text-sm text-white mb-6">*Rates and tenure are indicative, subject to lender policy, eligibility and applicable charges. Approval is at the lender's discretion.</p>
-              <a href="#home-loan-enquiry" className="inline-flex items-center bg-white text-[#197278] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">Discuss Your Home Loan <ArrowRight className="ml-2 h-5 w-5" /></a>
+              <p className="text-xs sm:text-sm text-gray-600 lg:text-[#E0F4F3] mb-5 leading-relaxed">
+                *Rates and tenure are indicative, subject to lender policy, eligibility and applicable charges. Approval is at the lender's discretion.
+              </p>
+
             </div>
-            <div className="relative">
-              <div className="bg-white rounded-xl shadow-2xl p-8">
+            <div id="home-loan-calculator" className="relative min-w-0 scroll-mt-36">
+              <div className="bg-white text-gray-900 rounded-xl border border-gray-100 p-3 sm:p-6 lg:p-8 min-w-0">
                 <div className="text-center mb-6">
                   <div className="bg-[#E0F4F3] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Users className="h-8 w-8 text-[#11999E]" />
@@ -164,20 +172,20 @@ const HomeLoan: React.FC = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20">
+      <section className="py-10 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-7 md:mb-16">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
               Why Choose CreditMax for Your Home Loan?
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">
               Get assistance with eligibility assessment, lender comparison and property documentation.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow">
+              <div key={index} className="bg-white rounded-xl border border-gray-200 p-4 md:p-8">
                 <div className="bg-[#E0F4F3] w-16 h-16 rounded-lg flex items-center justify-center mb-6">
                   <feature.icon className="h-8 w-8 text-[#2EC4B6]" />
                 </div>
@@ -190,11 +198,11 @@ const HomeLoan: React.FC = () => {
       </section>
 
       {/* Eligibility & Documents Section */}
-      <section className="py-20 bg-white">
+      <section className="py-10 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Home Loan Eligibility Criteria</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Home Loan Eligibility Criteria</h2>
               <div className="space-y-4">
                 {eligibility.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -206,7 +214,7 @@ const HomeLoan: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Common Home Loan Documents</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Common Home Loan Documents</h2>
               <div className="space-y-4">
                 {documents.map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
@@ -221,30 +229,30 @@ const HomeLoan: React.FC = () => {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-10 md:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-7 md:mb-16">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
               Home Loan Benefits
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">
               Compare borrowing costs, loan amounts and repayment periods before choosing a lender.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-[#2EC4B6] mb-4">7.5%*</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-8 text-center">
+              <div className="text-2xl md:text-4xl font-bold text-[#197278] mb-4">7.5%*</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Low Interest Rate</h3>
               <p className="text-gray-600">Indicative starting rate of 7.5% per annum, subject to lender terms</p>
             </div>
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-[#2EC4B6] mb-4">Need-based</div>
+            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-8 text-center">
+              <div className="text-2xl md:text-4xl font-bold text-[#197278] mb-4">Need-based</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">High Loan Amount</h3>
               <p className="text-gray-600">Funding based on repayment capacity and property valuation</p>
             </div>
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-[#2EC4B6] mb-4">30 Years</div>
+            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-8 text-center">
+              <div className="text-2xl md:text-4xl font-bold text-[#197278] mb-4">30 Years</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Flexible Tenure</h3>
               <p className="text-gray-600">Tenure up to 30 years where offered, subject to eligibility</p>
             </div>
@@ -253,19 +261,19 @@ const HomeLoan: React.FC = () => {
       </section>
 
       {/* Home Loan Types */}
-      <section className="py-20 bg-white">
+      <section className="py-10 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-7 md:mb-16">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
               Types of Home Loans
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">
               Choose the home loan that best fits your needs
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-gray-50 rounded-xl p-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+            <div className="bg-gray-50 rounded-xl p-4 md:p-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Purchase Home Loan</h3>
               {/* Black font here as requested */}
               <p className="text-black mb-4">
@@ -277,7 +285,7 @@ const HomeLoan: React.FC = () => {
                 <li>• Application assistance</li>
               </ul>
             </div>
-            <div className="bg-gray-50 rounded-xl p-8">
+            <div className="bg-gray-50 rounded-xl p-4 md:p-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Construction Home Loan</h3>
               {/* Black font here as requested */}
               <p className="text-black mb-4">
@@ -289,7 +297,7 @@ const HomeLoan: React.FC = () => {
                 <li>• Expert guidance</li>
               </ul>
             </div>
-            <div className="bg-gray-50 rounded-xl p-8">
+            <div className="bg-gray-50 rounded-xl p-4 md:p-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Home Loan Balance Transfer</h3>
               <p className="text-black mb-4">Explore transferring an existing home loan to another lender and compare the total cost of switching.</p>
               <ul className="space-y-2 text-sm text-gray-600">
@@ -297,7 +305,7 @@ const HomeLoan: React.FC = () => {
                 <li>• Top-up may be available, subject to eligibility</li>
               </ul>
             </div>
-            <div className="bg-gray-50 rounded-xl p-8">
+            <div className="bg-gray-50 rounded-xl p-4 md:p-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-4">Home Improvement Loan</h3>
               {/* Black font here as requested */}
               <p className="text-black mb-4">
@@ -314,20 +322,20 @@ const HomeLoan: React.FC = () => {
       </section>
 
       {/* Practical guidance and FAQs */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-10 md:py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">How Much Home Loan Can You Get?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">How Much Home Loan Can You Get?</h2>
           <p className="text-gray-700 mb-4">Lenders assess your income, existing EMIs, age, credit history and the property's accepted value. The eligible loan amount is generally limited by both repayment capacity and the applicable loan-to-value (LTV) limit.</p>
-          <div className="bg-white rounded-xl p-6 shadow-sm mb-6">
+          <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm mb-6">
             <h3 className="text-xl font-semibold mb-3">Illustrative example: ₹1 crore home</h3>
             <p className="text-gray-700">If a lender accepts a property value of ₹1 crore and permits 75% financing, the property-based limit is ₹75 lakh. You would need at least ₹25 lakh from your own funds, plus applicable transaction costs. Your income-based eligibility may reduce the loan further. This is an example, not a quoted offer or universal LTV rule.</p>
           </div>
           <p className="text-gray-700">Use our <Link to="/emi-calculator" className="text-[#197278] underline font-semibold">home loan EMI calculator</Link> to compare repayments, or our <Link to="/debt-payoff" className="text-[#197278] underline font-semibold">loan prepayment calculator</Link> to explore potential interest savings.</p>
         </div>
       </section>
-      <section className="py-16 bg-white">
+      <section className="py-10 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Home Loan FAQs</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Home Loan FAQs</h2>
           <div className="space-y-4">
             {[
               ['Can self-employed individuals get a home loan?', 'Yes, subject to lender assessment of business vintage, income tax returns, financial statements, bank statements and repayment capacity.'],
@@ -350,14 +358,14 @@ const HomeLoan: React.FC = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section id="home-loan-enquiry" className="py-20 bg-gray-50 scroll-mt-24">
+      <section id="home-loan-enquiry" className="py-10 md:py-20 bg-gray-50 scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-6">
                 Discuss Your Home Loan Requirement
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-base md:text-xl text-gray-600 mb-8">
                 Tell us about your property, income and funding requirement. We will help you identify suitable financing options and understand the application process.
               </p>
               <div className="space-y-6">
@@ -390,7 +398,7 @@ const HomeLoan: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="bg-white rounded-xl shadow-lg p-8">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-8">
               <ContactForm />
             </div>
           </div>
