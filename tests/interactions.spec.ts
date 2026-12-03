@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
     window.gtag = (...args) => instrumented.analyticsEvents.push(args);
   });
   await page.route('**/.netlify/functions/send-email', route => route.abort());
-  await page.route('https://api.emailjs.com/**', route => route.abort());
+  await page.route('**/api/partner-registration', route => route.abort());
 });
 
 async function events(page: Page, name?: string) {
@@ -71,15 +71,15 @@ test('analytics unavailability leaves loan submission working', async ({ page })
 
 test('partner registration validates and normalizes Indian mobile numbers', async ({ page }) => {
   let attempts = 0;
-  await page.route('https://api.emailjs.com/**', async route => {
-    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
-    if (route.request().method() === 'OPTIONS') {
-      await route.fulfill({ status: 204, headers });
-      return;
-    }
+  await page.route('**/api/partner-registration', async route => {
     attempts++;
-    expect(route.request().postDataJSON().template_params.phone).toBe('9876543210');
-    await route.fulfill({ status: attempts === 1 ? 500 : 200, body: 'Mock EmailJS response', headers });
+    expect(route.request().method()).toBe('POST');
+    expect(route.request().postDataJSON()).toMatchObject({
+      fullName: 'Sample Partner', email: 'partner@example.test', phone: '9876543210', city: 'Thane', message: '',
+    });
+    await route.fulfill(attempts === 1
+      ? { status: 503, json: { success: false, code: 'unavailable' } }
+      : { json: { success: true, duplicate: false } });
   });
   await openPage(page, '/partner-signup');
   const form = page.locator('main form');
@@ -242,4 +242,28 @@ test('all contact links keep their destinations and track exactly once', async (
         : { event_category: 'engagement', event_label: parameters.contact_location === 'header' ? 'Header' : 'Contact', contact_location: parameters.contact_location });
     }
   }
+});
+
+test('partner form handles ambiguous delivery and does not track confirmed duplicates again', async ({ page }) => {
+  let attempts = 0;
+  await page.route('**/api/partner-registration', async route => {
+    attempts++;
+    await route.fulfill(attempts === 1
+      ? { status: 409, json: { success: false, code: 'delivery_uncertain' } }
+      : { json: { success: true, duplicate: true } });
+  });
+  await openPage(page, '/partner-signup');
+  const form = page.locator('main form');
+  await form.getByLabel(/full name/i).fill('Sample Partner');
+  await form.getByLabel(/email address/i).fill('partner@example.test');
+  await form.getByLabel(/phone number/i).fill('9876543210');
+  await form.getByLabel('City').fill('Thane');
+  const submit = form.getByRole('button', { name: 'Submit Application' });
+
+  await submit.click();
+  await expect(page.getByRole('alert')).toContainText('Delivery could not be confirmed');
+  expect(await events(page, 'partner_signup')).toEqual([]);
+  await submit.click();
+  await expect(page.getByRole('status')).toContainText('Thank you for joining');
+  expect(await events(page, 'partner_signup')).toEqual([]);
 });

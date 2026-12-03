@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { send } from 'emailjs-com';
 import { Helmet } from 'react-helmet';
 import { trackEvent } from '../lib/analytics';
 import { normalizePhone } from '../lib/phone';
@@ -54,20 +53,28 @@ export default function PartnerSignup() {
     setLoading(true);
 
     try {
-      await send(
-        'service_zvgs9q3', // replace with your EmailJS Service ID
-        'template_f4nsuab', // replace with your EmailJS Template ID
-        {
-          fullName: formData.fullName,
-          email: formData.email,
-          phone,
-          city: formData.city,
-          message: formData.message || 'No message',
-        },
-        '0qLcjtkRvC58X7aXp' // replace with your EmailJS Public Key
-      );
+      const response = await fetch('/api/partner-registration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, phone }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        if (result?.code === 'delivery_uncertain') {
+          setError('Delivery could not be confirmed. Please contact CreditMax before registering again.');
+        } else if (result?.code === 'in_progress' || response.status === 429) {
+          setError('Please wait before trying again with the same details.');
+        } else if (result?.code === 'preview') {
+          setError('Partner registration is available on the production website.');
+        } else if ([400, 413].includes(response.status)) {
+          setError('Check your name, email, mobile number and city. Messages can contain up to 2,000 characters.');
+        } else {
+          setError('Failed to send message. Please try again later using the same details.');
+        }
+        return;
+      }
       setSubmitted(true);
-      trackEvent('partner_signup', { form_name: 'partner_signup' });
+      if (result.duplicate !== true) trackEvent('partner_signup', { form_name: 'partner_signup' });
       setFormData({
         fullName: '',
         email: '',
@@ -76,7 +83,7 @@ export default function PartnerSignup() {
         message: '',
       });
     } catch {
-      setError('Failed to send message. Please try again later.');
+      setError('Delivery could not be confirmed. If you retry, use the same details.');
     } finally {
       submitting.current = false;
       setLoading(false);
@@ -106,6 +113,7 @@ export default function PartnerSignup() {
           </label>
           <input
             id="fullName"
+            maxLength={120}
             name="fullName"
             type="text"
             value={formData.fullName}
@@ -122,6 +130,7 @@ export default function PartnerSignup() {
           </label>
           <input
             id="email"
+            maxLength={254}
             name="email"
             type="email"
             value={formData.email}
@@ -159,6 +168,7 @@ export default function PartnerSignup() {
           </label>
           <input
             id="city"
+            maxLength={120}
             name="city"
             type="text"
             value={formData.city}
@@ -175,6 +185,7 @@ export default function PartnerSignup() {
           </label>
           <textarea
             id="message"
+            maxLength={2000}
             name="message"
             rows={4}
             value={formData.message}
