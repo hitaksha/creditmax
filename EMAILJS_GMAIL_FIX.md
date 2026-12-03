@@ -1,5 +1,7 @@
 # Fix EmailJS Gmail Authentication Error
 
+> Historical reference. Current mail configuration is documented in [Email form setup](README.md#email-form-setup).
+
 ## The Problem
 Error: "412 Gmail_API: Request had insufficient authentication scopes"
 

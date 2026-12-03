@@ -61,16 +61,32 @@ This creates a `dist` folder with optimized files that you can upload to any web
    - Run `npm install` again
    - Delete `node_modules` folder and run `npm install`
 
-## Email Form Setup
+## Email form setup
 
-To receive form submissions:
+The loan enquiry and partner registration functions use the existing Netlify
+`EMAIL_USERNAME` and `EMAIL_PASSWORD` settings for Gmail SMTP. Keep all mail
+settings in Netlify’s Functions environment.
 
-1. Sign up at https://www.emailjs.com/
-2. Create an email service and template
-3. Replace these values in `src/components/ContactForm.tsx`:
-   - `YOUR_SERVICE_ID`
-   - `YOUR_TEMPLATE_ID` 
-   - `YOUR_PUBLIC_KEY`
+For partner registration, set `PARTNER_SIGNUP_RECIPIENT` to the recipient address
+from the former EmailJS partner template. Set `PARTNER_SIGNUP_DEDUPE_SECRET` to a
+random secret of at least 32 characters. Keep it stable so active duplicate and
+delivery-review records stay discoverable. The partner function uses the
+site’s `partner-registration` Netlify Blobs store. The store holds HMAC keys,
+status and timestamps.
+
+The partner endpoint uses one Netlify rate-limit rule and permits five requests
+per IP per domain every 60 seconds. Its SMTP path is enabled only on the
+production hostname. Browser and function tests mock email. Deploy previews
+exercise the UI and return a preview response on POST.
+
+A confirmed send suppresses duplicates for 24 hours. A confirmed SMTP rejection
+before message acceptance can be retried with the same details. If delivery is
+uncertain, check the recipient inbox and SMTP logs before asking the applicant
+to try again. An operator must clear the affected Blobs record if delivery is
+confirmed to have failed. Failed confirmation writes leave the record pending
+and require the same review. Retain pending and uncertain records until
+resolved. Remove old confirmed or retryable records as part of periodic store
+maintenance, keeping confirmed records for at least 24 hours.
 
 ## Hosting Options
 
