@@ -139,14 +139,22 @@ const BlogPost: React.FC = () => {
         <meta name="twitter:image" content={image} />
       </Helmet>
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-      <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 md:py-20">
+      <section className="bg-white text-gray-900 py-6 md:py-12 border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-blue-100 mb-6"><Link to="/" className="hover:underline">Home</Link><span>/</span><Link to="/blog" className="hover:underline">Blog</Link><span>/</span><span aria-current="page">{post.title}</span></nav>
-          <Link to="/blog" className="inline-flex items-center text-blue-200 hover:text-white mb-6"><ArrowLeft className="h-5 w-5 mr-2" />Back to Blog</Link>
+          <nav
+  aria-label="Breadcrumb"
+  className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-5"
+>
+  <Link to="/" className="hover:text-blue-700">Home</Link>
+  <span>/</span>
+  <Link to="/blog" className="hover:text-blue-700">Blog</Link>
+  <span>/</span>
+  <span aria-current="page">Article</span>
+</nav>
           <div className="mb-6"><span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">{post.category}</span></div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">{post.title}</h1>
-          <p className="text-lg text-blue-100 mb-6">{post.excerpt}</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-3 text-blue-100">
+          <h1 className="text-[26px] md:text-4xl font-bold mb-4 leading-tight text-blue-900">{post.title}</h1>
+          <p className="text-base md:text-lg text-gray-600 mb-5 leading-relaxed">{post.excerpt}</p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-500">
             <div className="flex items-center gap-2"><User className="h-5 w-5" /><span>{post.author}</span></div>
             <div className="flex items-center gap-2"><Calendar className="h-5 w-5" /><time dateTime={published}>{post.date}</time></div>
             <div className="flex items-center gap-2"><Clock className="h-5 w-5" /><span>{post.readTime}</span></div>
@@ -155,7 +163,7 @@ const BlogPost: React.FC = () => {
       </section>
       <section className="py-8"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div className="max-w-md mx-auto aspect-square overflow-hidden rounded-xl border border-gray-100"><img src={post.image} alt={post.title} className="w-full h-full object-contain" /></div></div></section>
       <section className="py-8 md:py-12"><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <article className="bg-white rounded-xl shadow-lg p-5 sm:p-8 md:p-12 break-words">
+        <article className="bg-white rounded-xl border border-gray-100 p-4 sm:p-8 md:p-10 break-words min-w-0"">
           <div className="prose prose-lg max-w-none">{formatContent(post.content, post.title)}</div>
           <p className="mt-8 text-sm text-gray-600 border-t pt-4">This article is for general information. Loan terms, eligibility, rates and charges vary by lender and may change after publication. Verify current terms before applying.</p>
           <aside className="mt-8 bg-blue-50 rounded-xl p-5"><h2 className="text-xl font-bold text-gray-900 mb-3">Explore relevant loan options</h2><ul className="space-y-2">{links.map(link => <li key={link.to}><Link to={link.to} className="text-blue-700 font-medium hover:underline inline-flex items-center gap-2">{link.label}<ArrowRight className="w-4 h-4" /></Link></li>)}</ul></aside>
