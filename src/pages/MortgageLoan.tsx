@@ -101,44 +101,49 @@ const MortgageLoan: React.FC = () => {
       </Helmet>
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-green-900 to-green-700 text-white py-20">
+      <section className="bg-white lg:bg-gradient-to-r lg:from-green-900 lg:to-green-700 text-gray-900 lg:text-white py-6 md:py-12 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
             <div>
-              <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-green-100 mb-6">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-xs sm:text-sm text-gray-600 lg:text-green-100 mb-5">
                 <Link to="/" className="hover:underline">Home</Link>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">Mortgage Loan</span>
               </nav>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight text-blue-900 lg:text-white">
                 Loan Against Property in Mumbai
               </h1>
-              <p className="text-xl mb-8 text-green-100">
+              <p className="text-base md:text-xl mb-5 md:mb-8 text-gray-600 lg:text-green-100 leading-relaxed">
                 Unlock the value of your residential, commercial or eligible industrial property. CreditMax helps business owners and individuals in Mumbai compare mortgage loan options from banks and NBFCs for business expansion, working capital and other permitted needs.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">8.5%*</div>
-                  <div className="text-sm">Starting Rate</div>
+              <p className="font-semibold text-green-700 lg:text-green-100 mb-4">Assess First. Borrow Better.</p>
+              <div className="flex flex-col sm:flex-row gap-3 mb-6">
+                <a href="#mortgage-enquiry" className="inline-flex items-center justify-center bg-green-700 text-white lg:bg-white lg:text-green-900 px-4 py-3 rounded-lg font-semibold hover:bg-green-800 lg:hover:bg-green-50">
+                  Discuss Your Mortgage Loan <ArrowRight className="ml-2 h-5 w-5 shrink-0" />
+                </a>
+                <a href="#mortgage-calculator" className="inline-flex items-center justify-center border border-green-700 text-green-700 lg:border-white lg:text-white px-4 py-3 rounded-lg font-semibold hover:bg-green-50 lg:hover:bg-white/10">Calculate EMI</a>
+              </div>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-5 md:mb-8">
+                <div className="bg-green-50 lg:bg-white/20 rounded-lg p-2 sm:p-4 text-center min-w-0">
+                  <div className="text-sm sm:text-xl font-bold break-words">8.5%*</div>
+                  <div className="text-xs sm:text-sm">Starting Rate</div>
                 </div>
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">Need-based</div>
-                  <div className="text-sm">Loan Amount</div>
+                <div className="bg-green-50 lg:bg-white/20 rounded-lg p-2 sm:p-4 text-center min-w-0">
+                  <div className="text-sm sm:text-xl font-bold break-words">Need-based</div>
+                  <div className="text-xs sm:text-sm">Loan Amount</div>
                 </div>
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold">Lender-based</div>
-                  <div className="text-sm">Property LTV</div>
+                <div className="bg-green-50 lg:bg-white/20 rounded-lg p-2 sm:p-4 text-center min-w-0">
+                  <div className="text-sm sm:text-xl font-bold break-words">Lender-based</div>
+                  <div className="text-xs sm:text-sm">Property LTV</div>
                 </div>
               </div>
-              <p className="text-sm text-green-100 mb-6">
+              <p className="text-xs sm:text-sm text-gray-600 lg:text-green-100 mb-5 leading-relaxed">
                 *Indicative annual interest rate. Rates, fees, amount, LTV and tenure depend on lender policy and borrower eligibility. Approval is at the lender’s discretion.
               </p>
-              <a href="#mortgage-enquiry" className="inline-flex items-center bg-white text-green-900 px-6 py-3 rounded-lg font-semibold hover:bg-green-50">
-                Discuss Your Mortgage Loan <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
+
             </div>
-            <div className="relative">
-              <div className="bg-white rounded-xl shadow-2xl p-8">
+            <div id="mortgage-calculator" className="relative min-w-0 scroll-mt-36">
+              <div className="bg-white text-gray-900 rounded-xl border border-gray-100 p-3 sm:p-6 lg:p-8 min-w-0">
                 <div className="text-center mb-6">
                   <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Shield className="h-8 w-8 text-green-600" />
@@ -159,22 +164,22 @@ const MortgageLoan: React.FC = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20">
+      <section className="py-10 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-7 md:mb-16">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
               Why Choose CreditMax for a Loan Against Property?
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">
               Compare suitable property-backed financing options with guidance throughout the application process.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow">
-                <div className="bg-green-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
-                  <feature.icon className="h-8 w-8 text-green-600" />
+              <div key={index} className="bg-white rounded-xl border border-gray-200 p-4 md:p-8">
+                <div className="bg-green-100 w-12 h-12 md:w-16 md:h-16 rounded-lg flex items-center justify-center mb-6">
+                  <feature.icon className="h-6 w-6 md:h-8 md:w-8 text-green-600" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">{feature.title}</h3>
                 <p className="text-gray-600">{feature.description}</p>
@@ -185,11 +190,11 @@ const MortgageLoan: React.FC = () => {
       </section>
 
       {/* Eligibility & Documents Section */}
-      <section className="py-20 bg-white">
+      <section className="py-10 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-12">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Eligibility Criteria</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-5 md:mb-8">Eligibility Criteria</h2>
               <p className="text-gray-600 mb-4">Indicative assessment factors; exact criteria vary by lender.</p>
               <div className="space-y-4">
                 {eligibility.map((item, index) => (
@@ -202,7 +207,7 @@ const MortgageLoan: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-8">Required Documents</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-5 md:mb-8">Required Documents</h2>
               <p className="text-gray-600 mb-4">Common documents; additional records may be required.</p>
               <div className="space-y-4">
                 {documents.map((item, index) => (
@@ -218,30 +223,30 @@ const MortgageLoan: React.FC = () => {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-10 md:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-7 md:mb-16">
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
               How Much Loan Can You Get Against Your Property?
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">
               Loan eligibility depends on the lender’s valuation, permissible loan-to-value ratio (LTV), income, existing obligations and property title.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-green-600 mb-4">8.5%*</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-8 text-center">
+              <div className="text-2xl md:text-4xl font-bold text-green-600 mb-4">8.5%*</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Competitive Rates</h3>
               <p className="text-gray-600">Indicative annual starting rate, subject to lender terms</p>
             </div>
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-green-600 mb-4">Lender-based</div>
+            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-8 text-center">
+              <div className="text-2xl md:text-4xl font-bold text-green-600 mb-4">Lender-based</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Property-based Funding</h3>
               <p className="text-gray-600">Funding based on property valuation and repayment capacity</p>
             </div>
-            <div className="bg-white rounded-xl shadow-lg p-8 text-center">
-              <div className="text-4xl font-bold text-green-600 mb-4">Flexible</div>
+            <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-8 text-center">
+              <div className="text-2xl md:text-4xl font-bold text-green-600 mb-4">Flexible</div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Flexible Tenure</h3>
               <p className="text-gray-600">Repayment tenure based on lender policy and eligibility</p>
             </div>
@@ -250,16 +255,16 @@ const MortgageLoan: React.FC = () => {
       </section>
 
       {/* Property types and funding purposes */}
-      <section className="py-16 bg-white">
+      <section className="py-10 md:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8">Properties and Funding Requirements We Can Assess</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-5 md:mb-8">Properties and Funding Requirements We Can Assess</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6">
             {[
               ['Residential property', 'Owned flats, houses and other eligible residential properties.'],
               ['Commercial property', 'Shops, offices and other eligible commercial premises.'],
               ['Industrial property', 'Eligible factories, warehouses and industrial premises, subject to title, permitted use and lender policy.'],
             ].map(([title, description]) => (
-              <div key={title} className="bg-gray-50 rounded-xl p-6 border border-gray-100">
+              <div key={title} className="bg-gray-50 rounded-xl p-4 md:p-6 border border-gray-100">
                 <h3 className="text-xl font-semibold text-gray-900 mb-3">{title}</h3>
                 <p className="text-gray-700">{description}</p>
               </div>
@@ -273,9 +278,9 @@ const MortgageLoan: React.FC = () => {
       </section>
 
       {/* Frequently asked questions */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-10 md:py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8">Loan Against Property FAQs</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-5 md:mb-8">Loan Against Property FAQs</h2>
           {[
             ['Can I get a loan against my existing home or office?', 'Yes, eligible properties may be accepted by lenders subject to ownership, title, valuation and repayment assessment.'],
             ['Can I get a mortgage loan of ₹1 crore or more?', 'Larger loan requirements can be assessed. The actual amount depends on property value, lender LTV, income and existing liabilities.'],
@@ -293,14 +298,14 @@ const MortgageLoan: React.FC = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section id="mortgage-enquiry" className="py-20 bg-white scroll-mt-24">
+      <section id="mortgage-enquiry" className="py-10 md:py-20 bg-white scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-6">
                 Discuss Your Loan Against Property Requirement
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-base md:text-xl text-gray-600 mb-5 md:mb-8">
                 Share your property type, approximate value, funding requirement and income or business profile. We can help identify suitable lender options and guide you through the application.
               </p>
               <div className="space-y-6">
@@ -333,7 +338,7 @@ const MortgageLoan: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="bg-gray-50 rounded-xl shadow-lg p-8">
+            <div className="bg-gray-50 rounded-xl border border-gray-200 p-4 md:p-8">
               <ContactForm />
             </div>
           </div>
