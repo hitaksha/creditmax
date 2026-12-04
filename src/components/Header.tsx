@@ -18,6 +18,7 @@ const navigation = [
   { name: 'EMI Calculator', href: '/emi-calculator' },
   { name: 'Partner Program', href: '/partner-program' },
   { name: 'About Us', href: '/about-us' },
+  { name: 'Case Studies', href: '/case-studies' },
   { name: 'Blog', href: '/blog' },
 ];
 const Header: React.FC = () => {
