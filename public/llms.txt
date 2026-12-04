@@ -30,6 +30,11 @@ CreditMax is a loan consultancy, not a direct lender. Loan approval, interest ra
 
 - [CreditMax Blog](https://creditmax.in/blog): Articles about loan eligibility, documentation, credit scores and financial planning.
 
+## Case Studies
+
+- [Business Loan Case Studies](https://creditmax.in/case-studies): Anonymised advisory examples.
+- [Unsecured loan with reported CIBIL -1](https://creditmax.in/case-studies/business-loan-with-minus-one-cibil): Individual loan approval and related FAQs.
+
 ## Referral Partnerships
 
 - [CreditMax Circle](https://creditmax.in/partner-program): Loan referral partnership opportunities for professionals and businesses.
