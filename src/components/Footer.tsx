@@ -77,6 +77,7 @@ const Footer: React.FC = () => {
                   EMI Calculator
                 </Link>
               </li>
+              <li><Link to="/case-studies" className="text-gray-300 hover:text-white transition-colors">Case Studies</Link></li>
               <li>
                 <Link to="/blog" className="text-gray-300 hover:text-white transition-colors">
                   Blog
